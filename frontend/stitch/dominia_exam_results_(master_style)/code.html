@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DominiA - Final Exam Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00f2fe",
+                        "secondary": "#4facfe",
+                        "accent-neon": "#00f2fe",
+                        "background-dark": "#0b0f1a",
+                        "card-dark": "rgba(16, 24, 39, 0.8)",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }</script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #ec5b1344; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #ec5b13; }
+        .neon-border { border: 1px solid rgba(236, 91, 19, 0.3); box-shadow: 0 0 15px rgba(236, 91, 19, 0.1); }
+    </style>
+</head>
+<body class="bg-[#0b0f1a] text-slate-100 font-display transition-colors duration-300">
+<div class="flex h-screen overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Sidebar Navigation (Left) -->
+<aside class="w-64 flex-shrink-0 border-r border-white/10 bg-[#0b0f1a] flex flex-col">
+<div class="p-6 flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-[#0b0f1a]"><span class="material-symbols-outlined font-bold">school</span></div><div><h1 class="font-bold text-xl tracking-tight text-white">DominiA</h1><p class="text-[10px] text-primary/70 uppercase tracking-widest font-bold">Mastery Hub</p></div></div>
+<nav class="flex-1 px-4 space-y-2 mt-4"><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 transition-all" href="#"><span class="material-symbols-outlined">dashboard</span><span class="font-medium">Dashboard</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 transition-all" href="#"><span class="material-symbols-outlined">menu_book</span><span class="font-medium">Subjects</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 text-white border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.1)]" href="#"><span class="material-symbols-outlined text-primary">assignment_turned_in</span><span class="font-medium">Exams</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 transition-all" href="#"><span class="material-symbols-outlined">analytics</span><span class="font-medium">Progress</span></a><a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-white/5 transition-all" href="#"><span class="material-symbols-outlined text-slate-500">settings</span><span class="font-medium text-slate-400">Settings</span></a></nav>
+<div class="p-4 mt-auto">
+<div class="bg-primary/5 dark:bg-primary/10 p-4 rounded-2xl border border-primary/20">
+<p class="text-xs font-bold text-primary uppercase mb-2">Upgrade Account</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Get unlimited AI tutor sessions and practice exams.</p>
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-bold hover:opacity-90 transition-opacity">Go Pro</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Header -->
+<header class="h-20 border-b border-white/5 flex items-center justify-between px-8 bg-[#0b0f1a]/80 backdrop-blur-xl sticky top-0 z-10"><div class="flex items-center gap-2"><span class="text-slate-500 text-sm">Exams</span><span class="material-symbols-outlined text-xs text-slate-600">chevron_right</span><span class="font-bold text-white">CS102: Data Structures Final</span></div><div class="flex items-center gap-4"><button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/10 text-xs font-bold text-slate-300 hover:bg-white/5 transition-colors uppercase tracking-wider"><span class="material-symbols-outlined text-base">share</span> Share Results</button><div class="w-10 h-10 rounded-full border-2 border-primary/20 p-0.5"><div class="w-full h-full rounded-full bg-slate-800" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNqJjwPlwo_dpj3qgV7Epyss6ZeZwm-TTi31nYRJg8OasrpWdQbVCOv1gz7EU11nU9cY4uy5_IJEfVmh0OXUlg0ojOwyXTFCXqIVW1KRo8XgCBrrUM_Em5CWJZpIDlhU4hY85NhTrO3fpHsXUxzRgmu-G9smmiF_BpxeZyA5DI83kgAXiAoGAgY_jFauisSdNh7pT4m7pJ0HRQU4HZvXaKbJTHkfSzC0dFaNzgUu0zFXb5xlKha9LIrJ7yMRlBO1IbUGshFBDsU_2h'); background-size: cover;"></div></div></div></header>
+<!-- Scrollable Body -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-8">
+<!-- Hero Summary Stats -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8"><div class="bg-white/5 p-6 rounded-2xl border border-white/10 flex items-center gap-6 shadow-2xl relative overflow-hidden group"><div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div><div class="relative w-24 h-24 flex items-center justify-center"><svg class="w-full h-full -rotate-90"><circle class="text-white/5" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle><circle class="text-primary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="37.68" stroke-linecap="round" stroke-width="8"></circle></svg><div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-2xl font-bold text-white">85%</span></div></div><div><p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-1">Score Summary</p><h3 class="text-2xl font-black text-white">42 <span class="text-slate-600 text-lg font-normal">/ 50</span></h3><p class="text-[10px] text-emerald-400 font-bold flex items-center gap-1 mt-1 uppercase tracking-tighter"><span class="material-symbols-outlined text-xs">trending_up</span> Above average</p></div></div><div class="bg-white/5 p-6 rounded-2xl border border-white/10 flex flex-col justify-center items-center shadow-2xl relative overflow-hidden group"><div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent"></div><p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-3">Final Outcome</p><div class="px-8 py-3 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20 font-black text-3xl tracking-widest shadow-[0_0_20px_rgba(16,185,129,0.1)]">PASSED</div><p class="text-[10px] mt-3 text-slate-500 font-medium">REQUIRED: 70% MINIMUM</p></div><div class="bg-white/5 p-6 rounded-2xl border border-white/10 flex items-center gap-6 shadow-2xl relative overflow-hidden group"><div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-primary border border-white/10"><span class="material-symbols-outlined text-3xl font-light">timer</span></div><div><p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-1">Time Consumed</p><h3 class="text-2xl font-black text-white">38<span class="text-primary text-sm font-bold ml-1">m</span> 12<span class="text-primary text-sm font-bold ml-1">s</span></h3><p class="text-[10px] text-slate-500 mt-1 font-medium">AVG PER Q: 45S</p></div></div></div>
+<!-- AI Performance Analysis -->
+<section class="mb-10 border border-primary/30 bg-primary/5 p-8 rounded-2xl relative overflow-hidden"><div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-3xl rounded-full -mr-16 -mt-16"></div><div class="flex items-center gap-3 mb-6 relative"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-[#0b0f1a]"><span class="material-symbols-outlined">psychology</span></div><h2 class="text-xl font-bold text-white tracking-tight">AI Performance Analysis</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative"><div class="space-y-4"><div class="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-widest"><span class="material-symbols-outlined text-sm">check_circle</span> STRENGTHS</div><p class="text-sm leading-relaxed text-slate-300">You demonstrated exceptional mastery in <span class="text-primary font-bold">Graph Theory</span> and <span class="text-primary font-bold">Binary Search Trees</span>. Response time was 30% faster than average.</p></div><div class="space-y-4"><div class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-widest"><span class="material-symbols-outlined text-sm">warning</span> AREAS TO IMPROVE</div><p class="text-sm leading-relaxed text-slate-300">Difficulty was noted in <span class="text-primary font-bold">Dynamic Programming</span> optimizations. Reviewing Memoization strategies is recommended.</p></div><div class="space-y-4"><div class="flex items-center gap-2 text-secondary font-bold text-xs uppercase tracking-widest"><span class="material-symbols-outlined text-sm">lightbulb</span> ACTIONABLE TIPS</div><ul class="text-sm space-y-2 text-slate-300 list-none"><li class="flex items-start gap-2"><span class="text-primary text-lg leading-none">•</span> Re-watch "Unit 4: DP Recursion"</li><li class="flex items-start gap-2"><span class="text-primary text-lg leading-none">•</span> Practice 5 "Knapsack" variations</li><li class="flex items-start gap-2"><span class="text-primary text-lg leading-none">•</span> Review Heapify complexity</li></ul></div></div></section>
+<!-- Question Review List -->
+<section>
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+<h2 class="text-xl font-bold">Review Questions</h2>
+<div class="flex bg-white/5 p-1 rounded-xl border border-white/5"><button class="px-4 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-white shadow-lg border border-white/10">All (50)</button><button class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-white transition-colors">Correct (42)</button><button class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-white transition-colors">Incorrect (8)</button></div>
+</div>
+<!-- Question Cards Stack -->
+<div class="space-y-4">
+<!-- Correct Question -->
+<div class="bg-white dark:bg-background-dark/40 border border-slate-200 dark:border-primary/10 rounded-2xl overflow-hidden shadow-sm">
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">01</span>
+<h4 class="font-semibold text-lg">What is the worst-case time complexity of a QuickSort algorithm?</h4>
+</div>
+<span class="flex items-center gap-1 text-emerald-500 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">check</span> Correct
+                                    </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5">
+<p class="text-xs text-slate-500 mb-1 uppercase font-bold">Your Answer</p>
+<p class="font-medium">O(n²)</p>
+</div>
+<div class="p-4 rounded-xl border border-slate-100 dark:border-primary/5 bg-slate-50 dark:bg-primary/5 opacity-60">
+<p class="text-xs text-slate-500 mb-1 uppercase font-bold">Correct Answer</p>
+<p class="font-medium">O(n²)</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-cyan-500/5 border-l-4 border-cyan-500">
+<div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 mb-2 font-bold text-xs uppercase">
+<span class="material-symbols-outlined text-sm">auto_awesome</span> AI Insight
+                                    </div>
+<p class="text-sm text-slate-600 dark:text-slate-300">
+                                        QuickSort performs poorly when the pivot selection consistently results in unbalanced partitions (like sorting an already sorted array with the first element as pivot). You correctly identified this edge case!
+                                    </p>
+</div>
+</div>
+</div>
+<!-- Incorrect Question -->
+<div class="bg-white dark:bg-background-dark/40 border-2 border-primary/20 rounded-2xl overflow-hidden shadow-sm relative">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">02</span>
+<h4 class="font-semibold text-lg">Which data structure uses the LIFO principle?</h4>
+</div>
+<span class="flex items-center gap-1 text-primary text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">close</span> Incorrect
+                                    </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div class="p-4 rounded-xl border border-primary/20 bg-primary/5">
+<p class="text-xs text-slate-500 mb-1 uppercase font-bold">Your Answer</p>
+<p class="font-medium text-primary">Queue</p>
+</div>
+<div class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5">
+<p class="text-xs text-slate-500 mb-1 uppercase font-bold">Correct Answer</p>
+<p class="font-medium">Stack</p>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-cyan-500/5 border-l-4 border-cyan-500">
+<div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 mb-2 font-bold text-xs uppercase">
+<span class="material-symbols-outlined text-sm">auto_awesome</span> AI Insight
+                                    </div>
+<p class="text-sm text-slate-600 dark:text-slate-300">
+                                        A Queue follows <span class="italic">FIFO</span> (First-In, First-Out), like a line at a store. A <span class="font-bold">Stack</span> follows <span class="italic">LIFO</span> (Last-In, First-Out), like a stack of plates. Remember: "Last added is the first out."
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Action Bar -->
+<footer class="mt-12 pt-8 border-t border-slate-200 dark:border-primary/10 flex flex-wrap gap-4 justify-center">
+<button class="px-8 py-3 rounded-xl border border-slate-200 dark:border-primary/20 font-bold hover:bg-slate-50 dark:hover:bg-primary/5 transition-all">
+                        Retake Exam
+                    </button>
+<button class="px-8 py-3 rounded-xl border border-primary text-primary font-bold hover:bg-primary/10 transition-all">
+                        Go to Dashboard
+                    </button>
+<button class="px-8 py-3 rounded-xl bg-primary text-white font-bold shadow-lg shadow-primary/30 hover:opacity-90 transition-all">
+                        Review Unit 4
+                    </button>
+</footer>
+</div>
+</main>
+<!-- Right Side AI Chat Panel -->
+<aside class="w-80 flex-shrink-0 border-l border-white/5 bg-[#0b0f1a] flex flex-col">
+<div class="p-6 border-b border-white/5 flex items-center justify-between bg-white/5 backdrop-blur-md"><div class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981] animate-pulse"></div><span class="font-bold text-sm text-white tracking-tight">AI Review Tutor</span></div><button class="text-slate-600 hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">close_fullscreen</span></button></div>
+<!-- Chat Context Header -->
+<div class="p-4 bg-white/5 border-b border-white/5">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">info</span>
+<p class="text-[10px] uppercase font-bold text-slate-500 leading-tight">Session Context: <span class="text-primary">Final Exam Results Analysis</span></p>
+</div>
+</div>
+<!-- Chat Messages -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+<div class="flex flex-col gap-1 max-w-[90%]">
+<div class="bg-slate-100 dark:bg-primary/10 p-3 rounded-2xl rounded-tl-none text-sm">
+                        Great work on passing! I've reviewed your answers. Would you like to go over why Question #2 was tricky, or explore DP optimization?
+                    </div>
+<span class="text-[10px] text-slate-400 ml-2">DominiA AI • 2m ago</span>
+</div>
+<div class="flex flex-col gap-1 items-end ml-auto max-w-[90%]">
+<div class="bg-primary text-white p-3 rounded-2xl rounded-tr-none text-sm">
+                        Can you explain Memoization vs Tabulation again?
+                    </div>
+<span class="text-[10px] text-slate-400 mr-2">You • Just now</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[90%]">
+<div class="bg-slate-100 dark:bg-primary/10 p-3 rounded-2xl rounded-tl-none text-sm">
+                        Certainly! In the context of the DP questions you missed:
+                        <br/><br/>
+                        1. <b>Memoization</b> is Top-Down (Recursive).
+                        <br/>
+                        2. <b>Tabulation</b> is Bottom-Up (Iterative).
+                        <br/><br/>
+                        Think of memoization as "Lazy" - it only solves subproblems it actually encounters.
+                    </div>
+<span class="text-[10px] text-slate-400 ml-2">DominiA AI • Just now</span>
+</div>
+</div>
+<!-- Message Input -->
+<div class="p-4 bg-white dark:bg-background-dark/80 border-t border-slate-200 dark:border-primary/10">
+<div class="relative flex items-center">
+<textarea class="w-full bg-slate-100 dark:bg-primary/5 border-none rounded-xl py-3 pl-4 pr-12 text-sm focus:ring-1 focus:ring-primary custom-scrollbar resize-none" placeholder="Ask about your results..." rows="1"></textarea>
+<button class="absolute right-2 w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+<div class="flex gap-2 mt-3 overflow-x-auto custom-scrollbar pb-1">
+<button class="flex-shrink-0 text-[10px] font-bold border border-slate-200 dark:border-primary/20 px-2 py-1 rounded-full text-slate-500 hover:border-primary hover:text-primary transition-colors">Why I missed Q2?</button>
+<button class="flex-shrink-0 text-[10px] font-bold border border-slate-200 dark:border-primary/20 px-2 py-1 rounded-full text-slate-500 hover:border-primary hover:text-primary transition-colors">Study Plan</button>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

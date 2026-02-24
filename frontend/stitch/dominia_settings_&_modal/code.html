@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DominiA Settings &amp; AI Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#33f5ff",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "surface-dark": "#1a3537",
+                        "neon-glow": "rgba(51, 245, 255, 0.4)",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px rgba(51, 245, 255, 0.3), 0 0 2px rgba(51, 245, 255, 0.5)',
+                        'neon-intense': '0 0 20px rgba(51, 245, 255, 0.5), 0 0 5px rgba(51, 245, 255, 0.8)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .neon-border {
+            border: 1px solid rgba(51, 245, 255, 0.3);
+        }
+        .neon-border:hover {
+            border: 1px solid rgba(51, 245, 255, 1);
+            box-shadow: 0 0 8px rgba(51, 245, 255, 0.3);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #33f5ff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(51, 245, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#20494b] px-6 py-3 bg-white dark:bg-background-dark z-10">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 flex items-center justify-center rounded-lg bg-primary/10">
+<span class="material-symbols-outlined text-primary text-2xl">auto_awesome</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">DominiA</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Subjects</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Exams</a>
+<a class="text-primary text-sm font-bold transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#8dcbce] text-xl">search</span>
+<input class="w-64 pl-10 pr-4 py-2 rounded-lg border-none bg-slate-100 dark:bg-[#20494b] text-sm focus:ring-1 focus:ring-primary dark:placeholder:text-[#8dcbce]" placeholder="Search system logs..." type="text"/>
+</div>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-[#20494b] text-slate-600 dark:text-white hover:shadow-neon transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full border-2 border-primary bg-cover bg-center shadow-neon" data-alt="User profile avatar of a developer" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoD784yYqH3J-cNml7yUvv_747LWXDsAn-w89HBKk9gbeSFid2cb4hQso1g3kBY31wFAGv71wA1PGavsDpIr5pszyVQCmoUMC-fS7J5exIFHA0BzP7OGzzXeQTUiuNPzPtvWUV3h-luK_mQAXOhuU7hc0rjs50xtF0Ad2Ju31z8Vn9iQhjU8C16V2vjP2T7aB7a5JnmTeAJag3okFwfgaiGLOLaVXnK0hnnQX6E-FAlqoe-P9QTuvyFK0UaO3hpBS8R9jvrUMsSQxM')"></div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-[#20494b] bg-white dark:bg-background-dark p-4 flex flex-col gap-2">
+<div class="mb-6 px-2">
+<p class="text-xs font-bold text-slate-400 dark:text-[#8dcbce] uppercase tracking-widest">Core Modules</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#20494b] transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#20494b] transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">menu_book</span>
+<span class="text-sm font-medium">Curriculum</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#20494b] transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">psychology_alt</span>
+<span class="text-sm font-medium">AI Agent Config</span>
+</a>
+<div class="mt-auto flex flex-col gap-2">
+<div class="p-4 rounded-xl bg-primary/10 border border-primary/20">
+<p class="text-xs font-bold text-primary mb-1">PRO PLAN</p>
+<p class="text-xs text-slate-500 dark:text-[#8dcbce] mb-3">12.4k / 50k tokens used</p>
+<div class="w-full bg-slate-200 dark:bg-[#0f2324] h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full shadow-neon" style="width: 25%"></div>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/20 text-primary border border-primary/30" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-bold">System Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area (Blurred because modal is open) -->
+<main class="flex-1 overflow-y-auto p-8 relative filter blur-sm grayscale-[0.2]">
+<div class="max-w-5xl mx-auto">
+<div class="mb-8">
+<h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2">System Configuration</h1>
+<p class="text-slate-500 dark:text-[#8dcbce]">Manage your educational AI modules and global generation parameters.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Module Card 1 -->
+<div class="bg-white dark:bg-[#1a3537] rounded-xl p-6 neon-border transition-all flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-[#20494b] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">calculate</span>
+</div>
+<h3 class="text-lg font-bold mb-1">Calculus Generator</h3>
+<p class="text-sm text-slate-500 dark:text-[#8dcbce] mb-6 flex-1">Advanced mathematical problem generation using symbolic logic and step-by-step verification.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-[10px] px-2 py-0.5 rounded bg-green-500/20 text-green-500 font-bold uppercase tracking-wider">Active</span>
+<button class="text-primary text-sm font-bold hover:underline">Edit Config</button>
+</div>
+</div>
+<!-- Module Card 2 -->
+<div class="bg-white dark:bg-[#1a3537] rounded-xl p-6 neon-border transition-all flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-[#20494b] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">history_edu</span>
+</div>
+<h3 class="text-lg font-bold mb-1">Historical Analysis</h3>
+<p class="text-sm text-slate-500 dark:text-[#8dcbce] mb-6 flex-1">Synthesis of historical events and primary source analysis for humanities departments.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-[10px] px-2 py-0.5 rounded bg-green-500/20 text-green-500 font-bold uppercase tracking-wider">Active</span>
+<button class="text-primary text-sm font-bold hover:underline">Edit Config</button>
+</div>
+</div>
+<!-- Module Card 3 -->
+<div class="bg-white dark:bg-[#1a3537] rounded-xl p-6 border border-slate-200 dark:border-[#20494b] opacity-60">
+<div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-[#20494b] flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-slate-400 text-3xl">translate</span>
+</div>
+<h3 class="text-lg font-bold mb-1">Linguistic Lab</h3>
+<p class="text-sm text-slate-500 dark:text-[#8dcbce] mb-6">Language proficiency tests and real-time grammar feedback engines.</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-500/20 text-slate-500 font-bold uppercase tracking-wider">Offline</span>
+<button class="text-slate-400 text-sm font-bold cursor-not-allowed">Enable</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md">
+<div class="w-full max-w-lg bg-white dark:bg-background-dark rounded-xl border border-primary shadow-neon-intense overflow-hidden animate-in zoom-in duration-300">
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-slate-200 dark:border-[#20494b] flex items-center justify-between bg-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">settings_suggest</span>
+<h2 class="text-lg font-bold">Global AI Settings</h2>
+</div>
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body / Form -->
+<div class="p-6 space-y-6">
+<!-- Model Selection -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 dark:text-[#8dcbce] uppercase tracking-wider">Primary Inference Engine</label>
+<div class="relative">
+<select class="w-full bg-slate-100 dark:bg-[#1a3537] border-none rounded-lg text-sm py-2.5 px-4 focus:ring-1 focus:ring-primary appearance-none cursor-pointer">
+<option>GPT-4o (Most Capable)</option>
+<option>Claude 3.5 Sonnet</option>
+<option>Gemini 1.5 Pro</option>
+<option>Local Llama 3 (Experimental)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">expand_more</span>
+</div>
+</div>
+<!-- Temperature Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="text-xs font-bold text-slate-400 dark:text-[#8dcbce] uppercase tracking-wider">Creativity (Temperature)</label>
+<span class="text-primary font-mono text-sm font-bold bg-primary/10 px-2 py-0.5 rounded">0.7</span>
+</div>
+<input class="w-full h-1 bg-slate-200 dark:bg-[#20494b] rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="0" type="range" value="70"/>
+<div class="flex justify-between text-[10px] text-slate-400 dark:text-[#8dcbce] font-bold">
+<span>PRECISE (0.0)</span>
+<span>CREATIVE (1.0)</span>
+</div>
+</div>
+<!-- Grid for Numeric Inputs -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 dark:text-[#8dcbce] uppercase tracking-wider">Max Tokens</label>
+<input class="w-full bg-slate-100 dark:bg-[#1a3537] border-none rounded-lg text-sm focus:ring-1 focus:ring-primary" type="number" value="4096"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 dark:text-[#8dcbce] uppercase tracking-wider">Presence Penalty</label>
+<input class="w-full bg-slate-100 dark:bg-[#1a3537] border-none rounded-lg text-sm focus:ring-1 focus:ring-primary" step="0.1" type="number" value="0.5"/>
+</div>
+</div>
+<!-- System Prompt Preview -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 dark:text-[#8dcbce] uppercase tracking-wider">Base System Instructions</label>
+<textarea class="w-full bg-slate-100 dark:bg-black/30 border border-slate-200 dark:border-[#20494b] rounded-lg text-xs text-slate-500 dark:text-[#8dcbce] resize-none p-3 font-mono" readonly="" rows="3">You are DominiA, an expert academic assistant specializing in pedagogical rigor and clean data formatting...</textarea>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-6 py-4 border-t border-slate-200 dark:border-[#20494b] flex items-center justify-end gap-3 bg-slate-50 dark:bg-black/20">
+<button class="px-4 py-2 text-sm font-bold text-slate-500 dark:text-[#8dcbce] hover:text-white transition-colors">Cancel</button>
+<button class="px-6 py-2 bg-primary text-background-dark text-sm font-bold rounded-lg shadow-neon hover:shadow-neon-intense transition-all">Save Changes</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

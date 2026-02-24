@@ -1,0 +1,17 @@
+name: openai
+description: Example OpenAI-based provider (stub) for development and tests
+version: 0.0.1
+author: dev
+type: llm
+dependencies: []
+config:
+	OPENAI_API_KEY: required
+	OPENAI_BASE_URL: optional
+	OPENAI_TIMEOUT: "30"
+	OPENAI_MAX_RETRIES: "2"
+	OPENAI_MODEL_QUESTIONS: "gpt-4o-mini"
+	OPENAI_MODEL_TAGS: "gpt-4o-mini"
+	OPENAI_MODEL_SUMMARY: "gpt-4o-mini"
+	OPENAI_MODEL_EMBEDDINGS: "text-embedding-3-small"
+	OPENAI_TEMPERATURE_QUESTIONS: "0.2"
+	OPENAI_MAX_OUTPUT_TOKENS: "800"

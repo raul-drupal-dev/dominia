@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DominiA - Exams History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#33f5ff",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .neon-border {
+            border: 1px solid rgba(51, 245, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .neon-border:hover {
+            border-color: #33f5ff;
+            box-shadow: 0 0 15px rgba(51, 245, 255, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f2223;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #33f5ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex-shrink-0 bg-background-light dark:bg-[#0b1a1b] border-r border-slate-200 dark:border-slate-800 flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">menu_book</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">DominiA</h1>
+<p class="text-xs text-slate-500 dark:text-[#8dcbce]">Exam Management</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-medium">Exams History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-medium">Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-background-dark py-3 rounded-lg font-bold shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">add</span>
+                    New Exam
+                </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Header -->
+<header class="h-20 flex items-center justify-between px-8 bg-white/50 dark:bg-background-dark/50 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 z-10">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-11 pr-4 py-2 bg-slate-100 dark:bg-slate-800/50 border-none rounded-lg text-sm focus:ring-1 focus:ring-primary text-white" placeholder="Search exams by title or subject..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-800">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold">Dr. Alex Rivera</p>
+<p class="text-xs text-slate-500">Administrator</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-primary/20" data-alt="Professional male portrait for profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAVbIkNkCbya-mhqO7DVfeIzdwofJK_cS4-v1RD1tnEgbbkEXkGNfGYqEaAeEMqk-ET2hGt339-sDVquVgbls0LJHom0jDHQ8GwrFoyhROmRS69ilWh_KKEIH5ckj_hIIHyQZphUlnHcT8SSdavQwVAbsoOKolGwQxZrsEKzhXXiorxihQC0AQfCaF97uA2tDm_wn7j_PE4bDc3tkYb-XAmHG_SH3Jsqqiyu10Tscs-aNn5JKU-TThE8CSMjxG6mBf_eyuc5m_szJf"/>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-slate-900 dark:text-white font-medium">Exams History</span>
+</nav>
+<!-- Filter Chips -->
+<div class="flex flex-wrap items-center gap-3 mb-8">
+<button class="px-4 py-1.5 rounded-full bg-primary text-background-dark text-xs font-bold">All History</button>
+<button class="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Physics</button>
+<button class="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Chemistry</button>
+<button class="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Mathematics</button>
+<button class="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Biology</button>
+<div class="ml-auto flex items-center gap-2">
+<span class="text-xs text-slate-500">Sort by:</span>
+<select class="bg-transparent border-none text-xs font-bold text-primary focus:ring-0 cursor-pointer">
+<option>Recent First</option>
+<option>Oldest First</option>
+<option>Title A-Z</option>
+</select>
+</div>
+</div>
+<!-- Exam Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="bg-white dark:bg-[#142d2e] p-6 rounded-xl flex flex-col gap-4 neon-border relative group">
+<div class="flex justify-between items-start">
+<span class="px-2 py-1 rounded bg-primary/20 text-primary text-[10px] font-bold tracking-wider uppercase">Physics</span>
+<span class="text-xs text-slate-500">Oct 12, 2023</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Quantum Mechanics Basics</h3>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span class="text-xs">25 Questions</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs">Advanced</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<button class="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span> View
+                            </button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white dark:bg-[#142d2e] p-6 rounded-xl flex flex-col gap-4 neon-border relative group">
+<div class="flex justify-between items-start">
+<span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 text-[10px] font-bold tracking-wider uppercase">Chemistry</span>
+<span class="text-xs text-slate-500">Oct 10, 2023</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Organic Compounds II</h3>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span class="text-xs">15 Questions</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs">Intermediate</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<button class="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span> View
+                            </button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white dark:bg-[#142d2e] p-6 rounded-xl flex flex-col gap-4 neon-border relative group">
+<div class="flex justify-between items-start">
+<span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wider uppercase">Mathematics</span>
+<span class="text-xs text-slate-500">Oct 08, 2023</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Differential Equations</h3>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span class="text-xs">10 Questions</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs">Expert</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<button class="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span> View
+                            </button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white dark:bg-[#142d2e] p-6 rounded-xl flex flex-col gap-4 neon-border relative group border-2 border-primary/40">
+<div class="absolute top-0 right-0 p-2">
+<span class="material-symbols-outlined text-primary text-sm fill-1">star</span>
+</div>
+<div class="flex justify-between items-start">
+<span class="px-2 py-1 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold tracking-wider uppercase">Biology</span>
+<span class="text-xs text-slate-500">Oct 05, 2023</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Cellular Mitochondria</h3>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span class="text-xs">30 Questions</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs">Beginner</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<button class="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span> View
+                            </button>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-lg hover:text-white transition-all">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-white dark:bg-[#142d2e] p-6 rounded-xl flex flex-col gap-4 neon-border relative group">
+<div class="flex justify-between items-start">
+<span class="px-2 py-1 rounded bg-primary/20 text-primary text-[10px] font-bold tracking-wider uppercase">Physics</span>
+<span class="text-xs text-slate-500">Sep 28, 2023</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Kinematics Final Prep</h3>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span class="text-xs">40 Questions</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs">Advanced</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<button class="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span> View
+                            </button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-white dark:bg-[#142d2e] p-6 rounded-xl flex flex-col gap-4 neon-border relative group">
+<div class="flex justify-between items-start">
+<span class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 text-[10px] font-bold tracking-wider uppercase">General</span>
+<span class="text-xs text-slate-500">Sep 25, 2023</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">Mixed Science Trivia</h3>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">quiz</span>
+<span class="text-xs">50 Questions</span>
+</div>
+<div class="flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-xs">Beginner</span>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<button class="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span> View
+                            </button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-background-dark transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Add New Placeholder Card -->
+<button class="border-2 border-dashed border-slate-200 dark:border-slate-800 p-6 rounded-xl flex flex-col items-center justify-center gap-3 text-slate-400 hover:border-primary/50 hover:text-primary transition-all group">
+<div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-3xl">add_task</span>
+</div>
+<span class="font-semibold">Generate New Exam</span>
+</button>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex items-center justify-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-background-dark font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">3</button>
+<span class="px-2 text-slate-500">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

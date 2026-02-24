@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Tailwind v4: ensure content is discovered when config loading is flaky */
+@source "./**/*.{js,ts,jsx,tsx}";
+@source "../stitch/**/*.html";
+
+:root {
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ink-950: #070a12;
+  --ink-900: #0b0f1a;
+  --ink-850: #0f172a;
+  --ink-800: #111b34;
+  --neon-cyan: #35f6ff;
+  --neon-magenta: #ff4fd8;
+  --neon-lime: #b6ff4d;
+  --neon-violet: #8b5cff;
+  --neon-blue: #4d7dff;
+  --bg-light: #f8fafc; /* slate-50 */
+  --text-light: #0f172a; /* slate-900 */
+  --bg-white-alpha: rgba(255,255,255,0.9);
+
+  /* Stitch tokens (primary/background) */
+  --primary: #33f5ff;
+  --background-light: #f5f8f8;
+  --background-dark: #0f2223;
+  /* Neon border and helper tokens */
+  --neon-border-cyan: rgba(51,245,255,0.5);
+  --neon-border-cyan-shadow: 0 0 8px rgba(51,245,255,0.3);
+  --neon-border-magenta: rgba(255,79,216,0.5);
+  --neon-border-magenta-shadow: 0 0 8px rgba(255,79,216,0.3);
+  --neon-border-lime: rgba(182,255,77,0.5);
+  --neon-border-lime-shadow: 0 0 8px rgba(182,255,77,0.3);
+  --neon-text-cyan-shadow: 0 0 5px rgba(51,245,255,0.5);
+  --flat-button-cyan-hover-shadow: 0 0 12px rgba(51,245,255,0.6);
+  --surface-dark: #161c2d;
+}
+
+html, body {
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+}
+
+html.dark body {
+  background-color: var(--ink-900);
+  color: #f8fafc;
+}
+
+/* Form overlay helper to replace Tailwind custom bg-ink utilities */
+.ink-overlay {
+  background: rgba(255,255,255,0.9);
+  color: var(--text-light);
+}
+
+html.dark .ink-overlay {
+  background: rgba(11,15,26,0.8);
+  color: #f8fafc;
+}
+
+/* Small helpers for stitch markup using CSS vars to avoid generating Tailwind classes */
+.bg-primary { background-color: var(--primary) !important; }
+.text-primary { color: var(--primary) !important; }
+.border-primary { border-color: color-mix(in srgb, var(--primary) 30%, transparent) !important; }
+.bg-background-light { background-color: var(--background-light) !important; }
+.bg-background-dark { background-color: var(--background-dark) !important; }
+.bg-primary-10 { background-color: color-mix(in srgb, var(--primary) 10%, transparent) !important; }
+.border-primary-20 { border-color: color-mix(in srgb, var(--primary) 20%, transparent) !important; }
+.border-primary-30 { border-color: color-mix(in srgb, var(--primary) 30%, transparent) !important; }
+.border-primary-50 { border-color: color-mix(in srgb, var(--primary) 50%, transparent) !important; }
+.ring-primary { box-shadow: 0 0 8px rgba(51,245,255,0.18); }
+
+/* Additional neon helpers from Stitch dashboard */
+.neon-border-cyan { box-shadow: var(--neon-border-cyan-shadow); border: 1px solid var(--neon-border-cyan); }
+.neon-border-magenta { box-shadow: var(--neon-border-magenta-shadow); border: 1px solid var(--neon-border-magenta); }
+.neon-border-lime { box-shadow: var(--neon-border-lime-shadow); border: 1px solid var(--neon-border-lime); }
+.neon-text-cyan { text-shadow: var(--neon-text-cyan-shadow); }
+.flat-button-cyan:hover { box-shadow: var(--flat-button-cyan-hover-shadow); transition: all 0.2s ease; }
+.bg-neon-magenta { background-color: var(--neon-magenta) !important; }
+.bg-neon-lime { background-color: var(--neon-lime) !important; }
+.bg-surface-dark { background-color: var(--surface-dark) !important; }
+
+/* Component primitives using CSS vars to avoid @apply issues */
+.neon-card {
+  border-radius: 1.75rem;
+  border: 1px solid rgba(53,246,255,0.5);
+  background: var(--bg-white-alpha);
+  color: var(--text-light);
+}
+
+.neon-card-magenta {
+  border-radius: 1.75rem;
+  border: 1px solid rgba(255,79,216,0.45);
+  background: var(--bg-white-alpha);
+  color: var(--text-light);
+}
+
+.neon-ring {
+  box-shadow: 0 0 0 1px rgba(53,246,255,0.16);
+}
+
+.neon-glow {
+  box-shadow: 0 0 12px rgba(53, 246, 255, 0.25);
+}
+
+.neon-glow-magenta {
+  box-shadow: 0 0 16px rgba(255, 79, 216, 0.35);
+}
+
+.flat-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  border: 1px solid rgba(53,246,255,0.5);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.flat-button:hover {
+  border-color: rgba(53,246,255,0.9);
+  color: white;
+  box-shadow: 0 0 10px rgba(53, 246, 255, 0.2);
+}
+
+.flat-button-magenta {
+  border: 1px solid rgba(255,79,216,0.45);
+  color: var(--neon-magenta);
+}
+
+.flat-button-magenta:hover {
+  border-color: rgba(255,79,216,1);
+  color: white;
+  box-shadow: 0 0 12px rgba(255, 79, 216, 0.24);
+}
+
+/* Dark mode overrides */
+html.dark .neon-card {
+  border-color: rgba(53,246,255,0.6);
+  background: rgba(15,23,42,0.9);
+  color: #f8fafc;
+}
+
+html.dark .neon-card-magenta {
+  border-color: rgba(255,79,216,0.6);
+  background: rgba(15,23,42,0.9);
+  color: #f8fafc;
+}

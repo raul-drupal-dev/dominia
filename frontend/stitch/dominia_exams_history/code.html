@@ -1,0 +1,355 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>DominiA | Exams History List</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3decf5", // neon-cyan
+              secondary: "#ff2dff", // neon-magenta
+              "neon-lime": "#ccff00",
+              "background-dark": "#0a0a0c", // ink-900
+              "surface-dark": "#161b1c",
+              "border-dark": "#24292b",
+            },
+            fontFamily: {
+              display: ["Lexend"],
+            },
+            borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      @layer utilities {
+        .neon-row-hover {
+          transition: all 0.2s ease;
+        }
+        .neon-row-hover:hover {
+          background-color: rgba(61, 236, 245, 0.03);
+          border-color: rgba(61, 236, 245, 0.4);
+          box-shadow: 0 0 15px rgba(61, 236, 245, 0.05);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-background-dark font-display text-slate-100 antialiased h-screen overflow-hidden flex flex-col">
+    <header class="flex items-center justify-between border-b border-border-dark bg-surface-dark px-6 py-3 z-50">
+      <div class="flex items-center gap-4">
+        <div class="size-8 bg-primary rounded flex items-center justify-center">
+          <span class="material-symbols-outlined text-background-dark font-bold">school</span>
+        </div>
+        <h2 class="text-lg font-bold tracking-tight">DominiA</h2>
+      </div>
+      <div class="flex flex-1 justify-end items-center gap-6">
+        <nav class="hidden md:flex items-center gap-8">
+          <a class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity" href="#">Dashboard</a>
+          <a class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity" href="#">Subjects</a>
+          <a class="text-sm font-bold text-primary" href="#">Exams</a>
+          <a class="text-sm font-medium opacity-70 hover:opacity-100 transition-opacity" href="#">Reports</a>
+        </nav>
+        <div class="flex items-center gap-3 border-l border-border-dark pl-6">
+          <button class="flex items-center justify-center rounded-lg h-9 w-9 bg-slate-800 hover:bg-primary/20 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+          </button>
+          <button class="flex items-center justify-center rounded-lg h-9 w-9 bg-slate-800 hover:bg-primary/20 transition-colors">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </button>
+          <div class="h-9 w-9 rounded-full bg-slate-700 border-2 border-primary overflow-hidden">
+            <img
+              alt="User avatar"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBddX9SNu0OzQouPaAvVuxgxiNpQF6srWBcWD1qdmGFq8GhExEmXbSFCYO_udMgO8-6qerxFjKteEkklQh5Ylqyc-JE0rXOeQFV3Xn3WR2yrRdmrO8yIW7GSB_2Ama3ymbkGYMfLSj_47UGEJIAOugF5kEqcPOzcsxLMsn62lO-DCQkiqbil3V64J9YNrbt2x6hHy8cynI1WeO4hf4DyfKi3tyYruTdZnpAzeQYfUAxl3r7IS1THm5UEqt3o4e5qSkGdJh8Qfl7utNP"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="flex flex-1 overflow-hidden">
+      <aside class="w-64 border-r border-border-dark bg-surface-dark flex flex-col justify-between p-4 hidden lg:flex">
+        <div class="flex flex-col gap-1">
+          <div class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Main Menu</div>
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg opacity-70 hover:opacity-100 transition-all" href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            <p class="text-sm font-medium">Dashboard</p>
+          </a>
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg opacity-70 hover:opacity-100 transition-all" href="#">
+            <span class="material-symbols-outlined">library_books</span>
+            <p class="text-sm font-medium">Subjects</p>
+          </a>
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-all" href="#">
+            <span class="material-symbols-outlined">history</span>
+            <p class="text-sm font-medium">Exams History</p>
+          </a>
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg opacity-70 hover:opacity-100 transition-all" href="#">
+            <span class="material-symbols-outlined">database</span>
+            <p class="text-sm font-medium">Question Bank</p>
+          </a>
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg opacity-70 hover:opacity-100 transition-all" href="#">
+            <span class="material-symbols-outlined">analytics</span>
+            <p class="text-sm font-medium">Analytics</p>
+          </a>
+        </div>
+        <div class="flex flex-col gap-1 pt-4 border-t border-border-dark">
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg opacity-70 hover:opacity-100" href="#">
+            <span class="material-symbols-outlined">help_center</span>
+            <p class="text-sm font-medium">Help Center</p>
+          </a>
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg opacity-70 hover:text-red-400" href="#">
+            <span class="material-symbols-outlined">logout</span>
+            <p class="text-sm font-medium">Logout</p>
+          </a>
+        </div>
+      </aside>
+      <main class="flex-1 overflow-y-auto bg-background-dark p-6 lg:p-10">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <h1 class="text-4xl font-black tracking-tight mb-2 uppercase italic text-primary">Exams History</h1>
+              <p class="text-slate-400">Review your past performance and analyze results.</p>
+            </div>
+            <div class="flex gap-3">
+              <button class="flex items-center justify-center gap-2 bg-slate-800 border border-border-dark px-4 py-2.5 rounded-lg text-white font-bold text-sm transition-all hover:border-primary/50">
+                <span class="material-symbols-outlined text-[20px]">download</span>
+                Export PDF
+              </button>
+              <button
+                class="flex items-center justify-center gap-2 bg-primary px-6 py-2.5 rounded-lg text-background-dark font-bold text-sm transition-transform hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(61,236,245,0.3)]"
+              >
+                <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                New Exam
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <div class="md:col-span-2 relative">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">search</span>
+              <input
+                class="w-full bg-surface-dark border border-border-dark rounded-lg py-3 pl-12 pr-4 text-sm focus:ring-1 focus:ring-primary focus:border-primary transition-all text-slate-200"
+                placeholder="Search by exam title..."
+                type="text"
+              />
+            </div>
+            <div class="relative group">
+              <select class="w-full appearance-none bg-surface-dark border border-border-dark rounded-lg py-3 px-4 text-sm focus:ring-1 focus:ring-primary focus:border-primary text-slate-300">
+                <option>All Subjects</option>
+                <option>Quantum Physics</option>
+                <option>Discrete Mathematics</option>
+                <option>Neuroscience</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">expand_more</span>
+            </div>
+            <div class="relative group">
+              <select class="w-full appearance-none bg-surface-dark border border-border-dark rounded-lg py-3 px-4 text-sm focus:ring-1 focus:ring-primary focus:border-primary text-slate-300">
+                <option>All Tags</option>
+                <option>Midterm</option>
+                <option>Finals</option>
+                <option>Mock</option>
+                <option>Practice</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">expand_more</span>
+            </div>
+          </div>
+          <div class="bg-surface-dark rounded-xl border border-border-dark overflow-hidden">
+            <div class="hidden lg:grid grid-cols-12 gap-4 px-6 py-4 border-b border-border-dark text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <div class="col-span-3">Exam Details</div>
+              <div class="col-span-1 text-center">Status</div>
+              <div class="col-span-2">Stats</div>
+              <div class="col-span-1 text-center">Config</div>
+              <div class="col-span-3">Subjects &amp; Tags</div>
+              <div class="col-span-2 text-right">Actions</div>
+            </div>
+            <div class="divide-y divide-border-dark">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-6 py-5 neon-row-hover border-l-2 border-l-transparent hover:border-l-primary">
+                <div class="col-span-3">
+                  <h4 class="font-bold text-slate-100 group-hover:text-primary transition-colors">Quantum Mechanics Midterm</h4>
+                  <p class="text-xs text-slate-500 mt-1">October 24, 2023 • 14:30</p>
+                </div>
+                <div class="col-span-1 flex justify-center">
+                  <span class="px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-tighter bg-neon-lime/10 text-neon-lime border border-neon-lime/30 shadow-[0_0_8px_rgba(204,255,0,0.1)]">
+                    Passed
+                  </span>
+                </div>
+                <div class="col-span-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="text-sm font-bold text-slate-200 italic">Score: 85%</span>
+                    <span class="text-[11px] text-slate-500">17/20 Correct</span>
+                  </div>
+                </div>
+                <div class="col-span-1 flex justify-center gap-2">
+                  <span class="text-sm" title="Hard">🔥</span>
+                  <span class="text-sm" title="Quiz">📝</span>
+                </div>
+                <div class="col-span-3 flex flex-wrap gap-2 items-center">
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Physics</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">STEM</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Quantum</span>
+                  <div class="relative group">
+                    <button
+                      class="size-6 flex items-center justify-center rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold border border-slate-700 hover:border-primary hover:text-primary transition-all"
+                    >
+                      +2
+                    </button>
+                    <div class="hidden group-hover:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 p-2 bg-surface-dark border border-border-dark rounded-lg shadow-xl z-20 min-w-[120px]">
+                      <div class="flex flex-col gap-1">
+                        <button class="text-left px-2 py-1 text-[10px] hover:bg-primary/10 rounded text-primary">Advanced</button>
+                        <button class="text-left px-2 py-1 text-[10px] hover:bg-primary/10 rounded text-primary">University</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-span-2 flex justify-end gap-3">
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-primary hover:bg-primary/10 transition-all" title="View Exam">
+                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                  </button>
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-secondary hover:bg-secondary/10 transition-all" title="View Outcome">
+                    <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-6 py-5 neon-row-hover border-l-2 border-l-transparent hover:border-l-primary">
+                <div class="col-span-3">
+                  <h4 class="font-bold text-slate-100">Discrete Structures Quiz 3</h4>
+                  <p class="text-xs text-slate-500 mt-1">October 20, 2023 • 09:15</p>
+                </div>
+                <div class="col-span-1 flex justify-center">
+                  <span class="px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-tighter bg-secondary/10 text-secondary border border-secondary/30 shadow-[0_0_8px_rgba(255,45,255,0.1)]">
+                    Failed
+                  </span>
+                </div>
+                <div class="col-span-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="text-sm font-bold text-slate-200 italic">Score: 45%</span>
+                    <span class="text-[11px] text-slate-500">9/20 Correct</span>
+                  </div>
+                </div>
+                <div class="col-span-1 flex justify-center gap-2">
+                  <span class="text-sm" title="Medium">⚡</span>
+                  <span class="text-sm" title="Exam">📓</span>
+                </div>
+                <div class="col-span-3 flex flex-wrap gap-2 items-center">
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Math</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Discrete</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Logic</span>
+                  <button class="size-6 flex items-center justify-center rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold border border-slate-700">+1</button>
+                </div>
+                <div class="col-span-2 flex justify-end gap-3">
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-primary hover:bg-primary/10 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                  </button>
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-secondary hover:bg-secondary/10 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-6 py-5 neon-row-hover border-l-2 border-l-transparent hover:border-l-primary">
+                <div class="col-span-3">
+                  <h4 class="font-bold text-slate-100">Intro to Neuroscience Final</h4>
+                  <p class="text-xs text-slate-500 mt-1">October 15, 2023 • 11:00</p>
+                </div>
+                <div class="col-span-1 flex justify-center">
+                  <span class="px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-tighter bg-neon-lime/10 text-neon-lime border border-neon-lime/30">Passed</span>
+                </div>
+                <div class="col-span-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="text-sm font-bold text-slate-200 italic">Score: 92%</span>
+                    <span class="text-[11px] text-slate-500">46/50 Correct</span>
+                  </div>
+                </div>
+                <div class="col-span-1 flex justify-center gap-2">
+                  <span class="text-sm" title="Insane">☢️</span>
+                  <span class="text-sm" title="Final">📜</span>
+                </div>
+                <div class="col-span-3 flex flex-wrap gap-2 items-center">
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Biology</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">STEM</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Brains</span>
+                  <button class="size-6 flex items-center justify-center rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold border border-slate-700">+4</button>
+                </div>
+                <div class="col-span-2 flex justify-end gap-3">
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-primary hover:bg-primary/10 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                  </button>
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-secondary hover:bg-secondary/10 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-6 py-5 neon-row-hover border-l-2 border-l-transparent hover:border-l-primary">
+                <div class="col-span-3">
+                  <h4 class="font-bold text-slate-100">Modern Architecture Trends</h4>
+                  <p class="text-xs text-slate-500 mt-1">October 12, 2023 • 16:45</p>
+                </div>
+                <div class="col-span-1 flex justify-center">
+                  <span class="px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-tighter bg-neon-lime/10 text-neon-lime border border-neon-lime/30">Passed</span>
+                </div>
+                <div class="col-span-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="text-sm font-bold text-slate-200 italic">Score: 78%</span>
+                    <span class="text-[11px] text-slate-500">23/30 Correct</span>
+                  </div>
+                </div>
+                <div class="col-span-1 flex justify-center gap-2">
+                  <span class="text-sm" title="Easy">🌱</span>
+                  <span class="text-sm" title="Project">🎨</span>
+                </div>
+                <div class="col-span-3 flex flex-wrap gap-2 items-center">
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Design</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Arts</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">Theory</span>
+                  <button class="size-6 flex items-center justify-center rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold border border-slate-700">+0</button>
+                </div>
+                <div class="col-span-2 flex justify-end gap-3">
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-primary hover:bg-primary/10 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                  </button>
+                  <button class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-secondary hover:bg-secondary/10 transition-all">
+                    <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 flex justify-between items-center">
+            <p class="text-xs text-slate-500">
+              Showing
+              <span class="text-slate-300 font-bold">1-10</span>
+              of
+              <span class="text-slate-300 font-bold">48</span>
+              exams
+            </p>
+            <div class="flex items-center gap-2">
+              <button class="size-9 flex items-center justify-center rounded-lg bg-slate-800 border border-border-dark opacity-50 cursor-not-allowed">
+                <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+              </button>
+              <div class="flex items-center gap-1">
+                <button class="size-9 flex items-center justify-center rounded-lg bg-primary text-background-dark font-bold text-sm">1</button>
+                <button class="size-9 flex items-center justify-center rounded-lg border border-border-dark hover:bg-slate-800 transition-colors text-sm">2</button>
+                <button class="size-9 flex items-center justify-center rounded-lg border border-border-dark hover:bg-slate-800 transition-colors text-sm">3</button>
+                <span class="px-2 text-slate-600">...</span>
+                <button class="size-9 flex items-center justify-center rounded-lg border border-border-dark hover:bg-slate-800 transition-colors text-sm">12</button>
+              </div>
+              <button class="size-9 flex items-center justify-center rounded-lg bg-slate-800 border border-border-dark hover:border-primary/50 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

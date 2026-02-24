@@ -1,0 +1,63 @@
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+/* Minimal reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  /* --font-family: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ink-950: #070a12;
+  --ink-900: #0b0f1a;
+  --ink-850: #0f172a;
+  --ink-800: #111b34;
+  --neon-cyan: #35f6ff;
+  --neon-magenta: #ff4fd8;
+  --neon-lime: #b6ff4d;
+  --neon-violet: #8b5cff;
+  --neon-blue: #4d7dff;
+  --bg-light: #f8fafc; /* slate-50 */
+  /*--text-light: #0f172a; /* slate-900 */
+  /*--bg-white-alpha: rgba(255,255,255,0.9);
+
+  /* Stitch tokens (primary/background) */
+  /*--primary: #33f5ff;
+  --background-light: #f5f8f8;
+  --background-dark: #0f2223;
+  /* Neon border and helper tokens */
+  --neon-border-cyan: rgba(51,245,255,0.5);
+  --neon-border-cyan-shadow: 0 0 8px rgba(51,245,255,0.3);
+  --neon-border-magenta: rgba(255,79,216,0.5);
+  --neon-border-magenta-shadow: 0 0 8px rgba(255,79,216,0.3);
+  --neon-border-lime: rgba(182,255,77,0.5);
+  --neon-border-lime-shadow: 0 0 8px rgba(182,255,77,0.3);
+  --neon-text-cyan-shadow: 0 0 5px rgba(51,245,255,0.5);
+  --flat-button-cyan-hover-shadow: 0 0 12px rgba(51,245,255,0.6);
+  --surface-dark: #161c2d; */
+}
+
+.neon-border-cyan {
+  box-shadow: 0 0 8px rgba(51, 245, 255, 0.3);
+  border: 1px solid rgba(51, 245, 255, 0.5);
+}
+.neon-border-magenta {
+  box-shadow: 0 0 8px rgba(255, 79, 216, 0.3);
+  border: 1px solid rgba(255, 79, 216, 0.5);
+}
+.neon-border-lime {
+  box-shadow: 0 0 8px rgba(182, 255, 77, 0.3);
+  border: 1px solid rgba(182, 255, 77, 0.5);
+}
+.neon-text-cyan {
+  text-shadow: 0 0 5px rgba(51, 245, 255, 0.5);
+}
+.flat-button-cyan:hover {
+  box-shadow: 0 0 12px rgba(51, 245, 255, 0.6);
+  transition: all 0.2s ease;
+}

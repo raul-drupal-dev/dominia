@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DominiA - Subject Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#33f5ff",
+                        "secondary": "#ff00ff",
+                        "success": "#39ff14",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0b0f1a",
+                        "surface": "#161b2a",
+                        "border-neon": "rgba(51, 245, 255, 0.2)"
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #0b0f1a;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(51, 245, 255, 0.15);
+        }
+        .neon-border-hover:hover {
+            border-color: rgba(51, 245, 255, 0.6);
+            box-shadow: 0 0 20px rgba(51, 245, 255, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #161b2a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #33f5ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-white/10 px-6 py-3 bg-surface/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-2xl font-bold">rocket_launch</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight text-slate-100">DominiA</h2>
+</div>
+<div class="hidden md:flex items-center bg-surface border border-white/5 rounded-lg px-3 py-1.5 gap-2 w-64 focus-within:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-primary text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-500 text-slate-100" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden lg:flex items-center gap-6 mr-4">
+<a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-primary underline underline-offset-8 decoration-2" href="#">Subjects</a>
+<a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors" href="#">Exams</a>
+<a class="text-sm font-medium text-slate-400 hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg bg-surface border border-white/5 hover:bg-white/5 text-slate-300">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="p-2 rounded-lg bg-surface border border-white/5 hover:bg-white/5 text-slate-300">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+<div class="ml-2 size-10 rounded-full border-2 border-primary p-0.5">
+<img alt="User profile" class="rounded-full w-full h-full object-cover" data-alt="User profile picture in a circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPUHnd9uZkPELWlguza8QX8F3iKr7-BYpxGfOM2toQdAFBg88FRdgC2HRHXOSJujGyefnmRxcERKDnjuCgOCqLDx4oqjwsSSzH_-SHiBj1GP9AvCrystxrWaLlZkgpg0YoUY13O7LeYSo0hkcdhC88u_l5rbNxfECj-JyqcALGggDqIBlBMnnBTUbrzDDLXVCVnBEqSlFdk7NaJJwuEEna_eqsehyaELPwgXj51I2InembO7ruh-cfANwYOBEgIzhOcVWq33GfjiNp"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-white/5 bg-surface/30 hidden md:flex flex-col p-4 justify-between">
+<div class="space-y-6">
+<div class="px-2">
+<p class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4">Navigation</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-primary/10 hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:fill-current">grid_view</span>
+<span class="text-sm font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl fill-current">auto_stories</span>
+<span class="text-sm font-medium">My Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-primary/10 hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:fill-current">biotech</span>
+<span class="text-sm font-medium">Exam Lab</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-primary/10 hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:fill-current">smart_toy</span>
+<span class="text-sm font-medium">AI Tutor</span>
+</a>
+</nav>
+</div>
+<div class="px-2">
+<p class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4">Your Courses</p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 px-3">
+<div class="size-2 rounded-full bg-primary"></div>
+<span class="text-xs text-slate-300">Advanced Mathematics</span>
+</div>
+<div class="flex items-center gap-3 px-3 opacity-60">
+<div class="size-2 rounded-full bg-secondary"></div>
+<span class="text-xs text-slate-300">Quantum Physics</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl p-4 border border-primary/20 relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-xs font-bold text-slate-100 mb-1">Upgrade to PRO</p>
+<p class="text-[10px] text-slate-400 mb-3">Get unlimited AI tutoring &amp; practice exams.</p>
+<button class="w-full py-1.5 bg-primary text-background-dark text-xs font-bold rounded hover:bg-white transition-colors">Unlock Now</button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-8xl">bolt</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto custom-scrollbar bg-background-dark p-6">
+<!-- Subject Header & AI Insight Banner -->
+<div class="max-w-6xl mx-auto space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+<span>Subjects</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary">Mathematics</span>
+</nav>
+<h1 class="text-4xl font-black text-slate-100 tracking-tight">Advanced Mathematics II</h1>
+<p class="text-slate-400 mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">local_fire_department</span>
+                            85% Mastery • Advanced Proficiency Level
+                        </p>
+</div>
+<button class="bg-primary text-background-dark px-6 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-white hover:shadow-[0_0_20px_rgba(51,245,255,0.4)] transition-all">
+<span class="material-symbols-outlined">quiz</span>
+                        Generate Exam
+                    </button>
+</div>
+<!-- AI Insight Banner -->
+<div class="relative group">
+<div class="absolute inset-0 bg-primary/10 rounded-xl blur-md"></div>
+<div class="relative flex flex-col md:flex-row items-center justify-between gap-6 p-6 rounded-xl border border-primary/30 bg-surface/80 backdrop-blur-xl overflow-hidden">
+<div class="flex items-start gap-4">
+<div class="bg-primary/20 p-3 rounded-full border border-primary/40 text-primary">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-100">AI Insight: You're mastering Calculus!</h3>
+<p class="text-slate-400 leading-relaxed max-w-2xl">
+                                    "Focus on <span class="text-primary font-semibold italic">Differential Equations</span> to boost your overall subject score by <span class="text-success font-bold underline">15%</span>. Your retention in Trigonometry is at an all-time high!"
+                                </p>
+</div>
+</div>
+<a class="whitespace-nowrap flex items-center gap-2 bg-white/5 border border-white/10 hover:border-primary/50 px-4 py-2 rounded-lg text-sm font-bold text-slate-100 transition-all" href="#">
+                            View Study Plan
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Core Analytics Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface border border-white/5 rounded-xl p-6 flex flex-col items-center text-center group hover:border-primary/30 transition-all">
+<div class="relative mb-4 flex items-center justify-center">
+<svg class="w-24 h-24 transform -rotate-90">
+<circle class="text-white/5" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary drop-shadow-[0_0_8px_rgba(51,245,255,0.6)]" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="37.6" stroke-width="6"></circle>
+</svg>
+<span class="absolute text-xl font-black text-slate-100">85%</span>
+</div>
+<p class="text-sm font-bold text-slate-100 uppercase tracking-tighter">Learning Progress</p>
+<p class="text-xs text-success mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                            +5.2% this week
+                        </p>
+</div>
+<div class="bg-surface border border-white/5 rounded-xl p-6 flex flex-col justify-between group hover:border-secondary/30 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl text-secondary">verified</span>
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded">EXCELLENT</span>
+</div>
+<div>
+<p class="text-4xl font-black text-slate-100 mb-1">92%</p>
+<p class="text-sm font-bold text-slate-100 uppercase tracking-tighter">Exams Approval Rate</p>
+</div>
+<div class="w-full bg-white/5 h-1 rounded-full mt-4 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div class="bg-surface border border-white/5 rounded-xl p-6 flex flex-col justify-between group hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl text-primary">schedule</span>
+<span class="text-slate-500 text-[10px] font-bold">TOTAL</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black text-slate-100">12</span>
+<span class="text-sm font-bold text-slate-400">h</span>
+<span class="text-4xl font-black text-slate-100 ml-1">45</span>
+<span class="text-sm font-bold text-slate-400">m</span>
+</div>
+<p class="text-sm font-bold text-slate-100 uppercase tracking-tighter">Time Spent Learning</p>
+</div>
+<p class="text-xs text-slate-500 mt-4 italic">Focused: 78% of time</p>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Recent Exams & Flashcards -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Recent Exams -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+                                    Recent Exams
+                                </h4>
+<a class="text-xs text-primary hover:underline" href="#">See history</a>
+</div>
+<div class="space-y-3">
+<!-- Exam Item Passed -->
+<div class="bg-surface/50 border border-white/5 rounded-lg p-4 flex items-center justify-between hover:bg-surface transition-all group cursor-pointer border-l-4 border-l-success">
+<div class="flex items-center gap-4">
+<div class="size-10 bg-success/10 rounded flex items-center justify-center text-success">
+<span class="material-symbols-outlined font-bold">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-100">Integral Calculus Fundamentals</p>
+<div class="flex items-center gap-3 text-[10px] text-slate-500 mt-1">
+<span>May 12, 2024</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">bolt</span>
+                                                    Hard
+                                                </span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-success">18/20</p>
+<span class="bg-success text-background-dark text-[10px] font-bold px-2 py-0.5 rounded uppercase">Passed</span>
+</div>
+</div>
+<!-- Exam Item Failed -->
+<div class="bg-surface/50 border border-white/5 rounded-lg p-4 flex items-center justify-between hover:bg-surface transition-all group cursor-pointer border-l-4 border-l-secondary">
+<div class="flex items-center gap-4">
+<div class="size-10 bg-secondary/10 rounded flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined font-bold">cancel</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-100">Linear Algebra Theory</p>
+<div class="flex items-center gap-3 text-[10px] text-slate-500 mt-1">
+<span>May 10, 2024</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">waves</span>
+                                                    Medium
+                                                </span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-secondary">09/20</p>
+<span class="bg-secondary text-background-dark text-[10px] font-bold px-2 py-0.5 rounded uppercase">Failed</span>
+</div>
+</div>
+<!-- Exam Item Passed 2 -->
+<div class="bg-surface/50 border border-white/5 rounded-lg p-4 flex items-center justify-between hover:bg-surface transition-all group cursor-pointer border-l-4 border-l-success">
+<div class="flex items-center gap-4">
+<div class="size-10 bg-success/10 rounded flex items-center justify-center text-success">
+<span class="material-symbols-outlined font-bold">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-100">Limit Theory &amp; Series</p>
+<div class="flex items-center gap-3 text-[10px] text-slate-500 mt-1">
+<span>May 05, 2024</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">bolt</span>
+                                                    Hard
+                                                </span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-success">20/20</p>
+<span class="bg-success text-background-dark text-[10px] font-bold px-2 py-0.5 rounded uppercase">Perfect</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Questions (Flashcards) -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">style</span>
+                                    Critical Review Questions
+                                </h4>
+<span class="text-[10px] bg-white/5 px-2 py-1 rounded text-slate-400">REVISION REQUIRED</span>
+</div>
+<div class="space-y-4">
+<!-- Flashcard 1 -->
+<div class="bg-surface/40 border border-white/5 rounded-xl p-5 group hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-bold text-slate-500 uppercase">CALCULUS II • SERIES</span>
+<button class="text-slate-500 hover:text-slate-100">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<p class="text-slate-100 font-medium mb-6">"What is the condition for the convergence of a geometric series $\sum ar^n$?"</p>
+<div class="flex items-center justify-between mt-4">
+<div class="flex-1 bg-background-dark/80 rounded-lg p-4 mr-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-background-dark flex items-center justify-center text-primary text-xs font-bold group-hover:hidden transition-all duration-300 backdrop-blur-sm z-10">
+<span class="material-symbols-outlined mr-2">visibility_off</span>
+                                                ANSWER HIDDEN
+                                            </div>
+<p class="text-sm text-slate-400 blur-sm group-hover:blur-0 transition-all duration-500">
+                                                The series converges if and only if $|r| &lt; 1$. If $|r| \ge 1$, the series diverges.
+                                            </p>
+</div>
+<button class="p-2 rounded-full border border-white/10 text-slate-500 hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined">toggle_off</span>
+</button>
+</div>
+</div>
+<!-- Flashcard 2 -->
+<div class="bg-surface/40 border border-white/5 rounded-xl p-5 group hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-bold text-slate-500 uppercase">DIFFERENTIAL EQ</span>
+<button class="text-slate-500 hover:text-slate-100">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+<p class="text-slate-100 font-medium mb-6">"Define a homogeneous linear differential equation of the first order."</p>
+<div class="flex items-center justify-between mt-4">
+<div class="flex-1 bg-background-dark/80 rounded-lg p-4 mr-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-background-dark flex items-center justify-center text-primary text-xs font-bold group-hover:hidden transition-all duration-300 backdrop-blur-sm z-10">
+<span class="material-symbols-outlined mr-2">visibility_off</span>
+                                                ANSWER HIDDEN
+                                            </div>
+<p class="text-sm text-slate-400 blur-sm group-hover:blur-0 transition-all duration-500">
+                                                An equation that can be written in the form $y' + p(x)y = 0$.
+                                            </p>
+</div>
+<button class="p-2 rounded-full border border-white/10 text-slate-500 hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined">toggle_off</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Curriculum Units -->
+<div class="lg:col-span-5">
+<section class="sticky top-24">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">format_list_bulleted</span>
+                                    Curriculum Units
+                                </h4>
+<span class="text-xs text-slate-400">8 Units Total</span>
+</div>
+<div class="bg-surface border border-white/5 rounded-xl overflow-hidden divide-y divide-white/5">
+<!-- Unit Item 1 -->
+<div class="p-4 hover:bg-white/[0.02] transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">U1</div>
+<div>
+<p class="text-sm font-bold text-slate-100 group-hover:text-primary transition-colors">Complex Numbers</p>
+<p class="text-[10px] text-slate-500">156 Questions • 12 Lessons</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary">100%</span>
+</div>
+<div class="w-full h-1.5 bg-background-dark rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- Unit Item 2 -->
+<div class="p-4 hover:bg-white/[0.02] transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">U2</div>
+<div>
+<p class="text-sm font-bold text-slate-100 group-hover:text-primary transition-colors">Integral Calculus</p>
+<p class="text-[10px] text-slate-500">240 Questions • 18 Lessons</p>
+</div>
+</div>
+<span class="text-xs font-bold text-primary">82%</span>
+</div>
+<div class="w-full h-1.5 bg-background-dark rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full shadow-[0_0_8px_rgba(51,245,255,0.4)]" style="width: 82%"></div>
+</div>
+</div>
+<!-- Unit Item 3 -->
+<div class="p-4 hover:bg-white/[0.02] transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-500 font-bold text-xs">U3</div>
+<div>
+<p class="text-sm font-bold text-slate-100 group-hover:text-primary transition-colors">Differential Equations</p>
+<p class="text-[10px] text-slate-500">188 Questions • 14 Lessons</p>
+</div>
+</div>
+<span class="text-xs font-bold text-slate-500">45%</span>
+</div>
+<div class="w-full h-1.5 bg-background-dark rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full opacity-60" style="width: 45%"></div>
+</div>
+</div>
+<!-- Unit Item 4 -->
+<div class="p-4 hover:bg-white/[0.02] transition-colors cursor-pointer group">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-500 font-bold text-xs">U4</div>
+<div>
+<p class="text-sm font-bold text-slate-100 group-hover:text-primary transition-colors">Multivariate Analysis</p>
+<p class="text-[10px] text-slate-500">312 Questions • 20 Lessons</p>
+</div>
+</div>
+<span class="text-xs font-bold text-slate-500">12%</span>
+</div>
+<div class="w-full h-1.5 bg-background-dark rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full opacity-30" style="width: 12%"></div>
+</div>
+</div>
+<div class="p-4 bg-primary/5 text-center">
+<button class="text-xs font-bold text-primary flex items-center justify-center w-full gap-2">
+                                        Explore All Units
+                                        <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Performance Trend Mini Card -->
+<div class="mt-8 p-6 bg-gradient-to-r from-background-dark to-surface border border-white/5 rounded-xl">
+<h5 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Study Streak</h5>
+<div class="flex justify-between items-end h-16 gap-2">
+<div class="flex-1 bg-white/5 rounded-t-sm h-1/2"></div>
+<div class="flex-1 bg-white/5 rounded-t-sm h-3/4"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-2/3"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-full shadow-[0_0_10px_rgba(51,245,255,0.2)]"></div>
+<div class="flex-1 bg-white/5 rounded-t-sm h-1/3"></div>
+<div class="flex-1 bg-white/5 rounded-t-sm h-2/5"></div>
+<div class="flex-1 bg-primary/20 rounded-t-sm h-4/5"></div>
+</div>
+<p class="text-xs text-slate-400 mt-4 text-center">You're more active between <span class="text-slate-100 font-bold underline decoration-primary">18:00 - 20:00</span></p>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Bottom Space for Padding -->
+<div class="h-12"></div>
+</main>
+</div>
+</body></html>

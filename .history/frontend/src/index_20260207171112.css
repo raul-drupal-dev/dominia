@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-900;
+  }
+
+  html.dark body {
+    @apply bg-ink-900 text-slate-100;
+  }
+}
+
+@layer components {
+  .neon-card {
+    @apply rounded-2xl border border-neon-cyan/50 bg-white/90 text-slate-900 dark:border-neon-cyan/60 dark:bg-ink-850/90 dark:text-slate-100;
+  }
+
+  .neon-card-magenta {
+    @apply rounded-2xl border border-neon-magenta/60 bg-white/90 text-slate-900 dark:border-neon-magenta/70 dark:bg-ink-850/90 dark:text-slate-100;
+  }
+
+  .neon-ring {
+    @apply ring-1 ring-neon-cyan/40;
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 12px rgba(53, 246, 255, 0.25);
+  }
+
+  .neon-glow-magenta {
+    box-shadow: 0 0 16px rgba(255, 79, 216, 0.35);
+  }
+
+  .flat-button {
+    @apply inline-flex items-center justify-center rounded-xl border border-neon-cyan/60 px-4 py-2 text-sm font-semibold tracking-wide text-slate-900 transition dark:text-slate-100;
+  }
+
+  .flat-button:hover {
+    @apply border-neon-cyan/90 text-white;
+    box-shadow: 0 0 10px rgba(53, 246, 255, 0.2);
+  }
+
+  .flat-button-magenta {
+    @apply border-neon-magenta/70 text-neon-magenta;
+  }
+
+  .flat-button-magenta:hover {
+    @apply border-neon-magenta text-white;
+    box-shadow: 0 0 12px rgba(255, 79, 216, 0.24);
+  }
+}

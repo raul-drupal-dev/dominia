@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DominiA Exam Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#33f5ff",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                        "surface-dark": "#172b2c",
+                        "border-cyan": "#20494b",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "mono": ["monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(51, 245, 255, 0.3);
+        }
+        .neon-border:focus-within {
+            border-color: #33f5ff;
+            box-shadow: 0 0 10px rgba(51, 245, 255, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f2223;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #20494b;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #33f5ff;
+        }
+        .ink-overlay {
+            background: linear-gradient(180deg, rgba(15, 34, 35, 0.6) 0%, rgba(15, 34, 35, 0.95) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-border-cyan bg-background-light dark:bg-background-dark flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary/20 rounded-lg flex items-center justify-center border border-primary/50">
+<span class="material-symbols-outlined text-primary text-2xl">school</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">DominiA</h1>
+<p class="text-xs text-primary font-medium tracking-widest uppercase">Educational AI</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-lg border border-primary/20" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="font-medium">Exam Builder</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-medium">Subjects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Results</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-cyan space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-white transition-colors text-sm" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-red-400 hover:text-red-300 transition-colors text-sm" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-border-cyan flex items-center justify-between px-8 bg-background-light dark:bg-background-dark/50 backdrop-blur-md">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<span>Projects</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-900 dark:text-white font-medium">New Exam Session</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-border-cyan mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-medium dark:text-white">Dr. Aris Thorne</p>
+<p class="text-[10px] text-primary uppercase font-bold tracking-tighter leading-none">Senior Admin</p>
+</div>
+<img alt="User avatar" class="size-9 rounded-full border border-primary/30" data-alt="Professional educator profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7xBODMvzxjQ3GTaAEbnvgYN5ISzgcKxoVjcQOPEWcu7O2gH_0RZaVOsoXZ_l3klcwPwtIwxN0oGc9RWNGvhavmGRvdzm-FcKdcrcKgQow_0fwgUNMAP6B_CYPJL_YRoxCDG-6ml36f5i5iwj4AXnJ7XFu4YlzrJeXFp7gcoS-iph83g0_zN8CNBRysRVc2jmqZZ0oa0EB7oadHYTK-gM-c__TdRtalkYfjqKxkArVTQyPJ6a_8kHa4WpvlEzKe_MZzhqEYupr3O9E"/>
+</div>
+</div>
+</header>
+<div class="flex-1 flex overflow-hidden">
+<!-- Form Content -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="max-w-4xl mx-auto space-y-8">
+<div>
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Exam Builder</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Configure AI parameters and upload source materials to generate a new high-fidelity exam.</p>
+</div>
+<!-- AI Configuration Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">tune</span>
+<h3 class="text-sm font-bold uppercase tracking-widest">AI Parameters</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Model Engine</label>
+<div class="relative">
+<select class="w-full bg-surface-dark border border-border-cyan rounded-lg text-white px-4 py-3 appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+<option>GPT-4o (Standard)</option>
+<option>Claude 3.5 Sonnet</option>
+<option>DeepSeek R1</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Creativity (Temp)</label>
+<div class="flex items-center gap-4 bg-surface-dark border border-border-cyan rounded-lg px-4 py-3">
+<input class="flex-1 accent-primary h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer" type="range"/>
+<span class="text-primary font-mono font-bold">0.7</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Max Tokens</label>
+<input class="w-full bg-surface-dark border border-border-cyan rounded-lg text-white px-4 py-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-mono" type="number" value="2048"/>
+</div>
+</div>
+</section>
+<!-- Question Type Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">list_alt</span>
+<h3 class="text-sm font-bold uppercase tracking-widest">Question Types</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<label class="relative group cursor-pointer">
+<input checked="" class="peer hidden" type="checkbox"/>
+<div class="h-24 flex flex-col items-center justify-center gap-2 bg-surface-dark border border-border-cyan rounded-xl peer-checked:border-primary peer-checked:bg-primary/5 transition-all group-hover:border-primary/50">
+<span class="material-symbols-outlined text-slate-500 peer-checked:text-primary">check_circle</span>
+<span class="text-xs font-bold uppercase tracking-tighter">Multiple Choice</span>
+</div>
+</label>
+<label class="relative group cursor-pointer">
+<input class="peer hidden" type="checkbox"/>
+<div class="h-24 flex flex-col items-center justify-center gap-2 bg-surface-dark border border-border-cyan rounded-xl peer-checked:border-primary peer-checked:bg-primary/5 transition-all group-hover:border-primary/50">
+<span class="material-symbols-outlined text-slate-500 peer-checked:text-primary">rule</span>
+<span class="text-xs font-bold uppercase tracking-tighter">True / False</span>
+</div>
+</label>
+<label class="relative group cursor-pointer">
+<input checked="" class="peer hidden" type="checkbox"/>
+<div class="h-24 flex flex-col items-center justify-center gap-2 bg-surface-dark border border-border-cyan rounded-xl peer-checked:border-primary peer-checked:bg-primary/5 transition-all group-hover:border-primary/50">
+<span class="material-symbols-outlined text-slate-500 peer-checked:text-primary">short_text</span>
+<span class="text-xs font-bold uppercase tracking-tighter">Short Answer</span>
+</div>
+</label>
+<label class="relative group cursor-pointer">
+<input class="peer hidden" type="checkbox"/>
+<div class="h-24 flex flex-col items-center justify-center gap-2 bg-surface-dark border border-border-cyan rounded-xl peer-checked:border-primary peer-checked:bg-primary/5 transition-all group-hover:border-primary/50">
+<span class="material-symbols-outlined text-slate-500 peer-checked:text-primary">article</span>
+<span class="text-xs font-bold uppercase tracking-tighter">Essay Questions</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Upload Area -->
+<section class="space-y-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">upload_file</span>
+<h3 class="text-sm font-bold uppercase tracking-widest">Source Material</h3>
+</div>
+<div class="relative h-64 border-2 border-dashed border-border-cyan rounded-xl overflow-hidden group hover:border-primary transition-colors cursor-pointer flex flex-col items-center justify-center bg-surface-dark/40">
+<!-- Ink Overlay Background Simulation -->
+<div class="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center overflow-hidden">
+<div class="w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent"></div>
+</div>
+<div class="z-10 text-center space-y-4">
+<div class="size-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto border border-primary/20">
+<span class="material-symbols-outlined text-primary text-4xl">picture_as_pdf</span>
+</div>
+<div class="space-y-1">
+<p class="text-lg font-bold">Drop PDF or Text files here</p>
+<p class="text-sm text-slate-400">Up to 50MB per file • High-fidelity extraction enabled</p>
+</div>
+<button class="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/50 px-6 py-2 rounded-lg text-sm font-bold transition-all">
+                                        Browse Files
+                                    </button>
+</div>
+</div>
+</section>
+<div class="pt-6">
+<button class="w-full bg-primary hover:bg-cyan-400 text-black font-black py-5 rounded-lg text-lg uppercase tracking-widest transition-all neon-glow flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">auto_awesome</span>
+                                Generate Exam
+                            </button>
+</div>
+</div>
+</div>
+<!-- Generation Status Panel (Neon Sidebar) -->
+<aside class="w-80 border-l border-border-cyan bg-surface-dark flex flex-col">
+<div class="p-6 border-b border-border-cyan">
+<h3 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Console Output</h3>
+<!-- Progress Bar Container -->
+<div class="space-y-2 mb-4">
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-tighter text-slate-400">
+<span>Task Progress</span>
+<span class="text-primary">68%</span>
+</div>
+<div class="h-1.5 w-full bg-background-dark rounded-full overflow-hidden border border-border-cyan">
+<div class="h-full bg-primary neon-glow w-[68%] transition-all duration-500 shadow-[0_0_10px_#33f5ff]"></div>
+</div>
+</div>
+<!-- Current Phase Indicator -->
+<div class="flex items-center gap-3 px-3 py-2 bg-primary/5 border border-primary/20 rounded-lg">
+<div class="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#33f5ff]"></div>
+<span class="text-[11px] font-bold uppercase tracking-tight text-white">Extracting Semantic Nodes...</span>
+</div>
+</div>
+<!-- Terminal Log -->
+<div class="flex-1 overflow-y-auto p-4 font-mono text-[10px] space-y-3 custom-scrollbar">
+<div class="text-slate-500 leading-relaxed">
+<span class="text-primary">[14:22:01]</span> System initialized. Awaiting user input parameters...
+                        </div>
+<div class="text-slate-500 leading-relaxed">
+<span class="text-primary">[14:23:45]</span> Connection to GPT-4o established. Ping: 22ms.
+                        </div>
+<div class="text-slate-500 leading-relaxed">
+<span class="text-primary">[14:23:50]</span> PDF 'Chemistry_Advanced_Unit3.pdf' received.
+                        </div>
+<div class="text-slate-300 leading-relaxed">
+<span class="text-primary">[14:23:52]</span> <span class="text-yellow-400">INFO:</span> Scanning 48 pages of technical text.
+                        </div>
+<div class="text-slate-300 leading-relaxed">
+<span class="text-primary">[14:23:58]</span> Extracting 122 semantic entities from document.
+                        </div>
+<div class="text-slate-300 leading-relaxed">
+<span class="text-primary">[14:24:05]</span> Mapping conceptual hierarchy for "Organic Synthesis".
+                        </div>
+<div class="text-slate-300 leading-relaxed">
+<span class="text-primary">[14:24:12]</span> Generating Multiple Choice candidates (30/30).
+                        </div>
+<div class="text-slate-300 leading-relaxed">
+<span class="text-primary">[14:24:18]</span> Validating distractors against source context.
+                        </div>
+<div class="text-primary animate-pulse">
+<span class="text-primary">[14:24:25]</span> _ generating short answer responses...
+                        </div>
+<div class="h-4"></div> <!-- Spacer for scroll -->
+</div>
+<div class="p-4 border-t border-border-cyan bg-background-dark/50">
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-white border border-border-cyan rounded transition-colors">
+                                Export Log
+                            </button>
+<button class="flex-1 py-2 text-[10px] font-bold uppercase tracking-widest text-red-500/80 hover:text-red-400 border border-red-900/50 rounded transition-colors">
+                                Halt Process
+                            </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

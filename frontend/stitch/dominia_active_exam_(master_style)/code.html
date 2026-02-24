@@ -1,0 +1,279 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>DominiA Exam Engine | Active Exam</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#00f2ff",
+              "background-dark": "#0b0f1a",
+              "neon-cyan": "#00f2ff",
+              "neon-lime": "#39ff14",
+              "neon-magenta": "#ff00ff",
+              "card-dark": "#111827",
+            },
+            fontFamily: {
+              display: ["Public Sans", "sans-serif"],
+            },
+            borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
+    <style>
+      .neon-border-cyan {
+        border: 1px solid #00f2ff;
+        box-shadow: 0 0 10px #00f2ff33;
+      }
+      .neon-border-lime {
+        border: 1px solid #39ff14;
+        box-shadow: 0 0 10px #39ff1433;
+      }
+      .neon-border-magenta {
+        border: 1px solid #ff00ff;
+        box-shadow: 0 0 10px #ff00ff33;
+      }
+      .ink-overlay {
+        background-color: rgba(0, 242, 255, 0.03);
+        border: 1px solid rgba(0, 242, 255, 0.1);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex overflow-hidden bg-background-dark">
+    <!-- FIXED LEFT SIDEBAR -->
+    <aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-primary/20 bg-background-light dark:bg-background-dark flex flex-col justify-between p-4">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined">school</span>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold tracking-tight text-slate-100">DominiA</h1>
+            <p class="text-xs text-primary/60 font-medium uppercase">Mastery Hub</p>
+          </div>
+        </div>
+        <nav class="flex flex-col gap-2">
+          <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-sm font-semibold">Home</span>
+          </a>
+          <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+            <span class="material-symbols-outlined">auto_stories</span>
+            <span class="text-sm font-semibold">Subjects</span>
+          </a>
+          <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            <span class="text-sm font-semibold">Generate Exam</span>
+          </a>
+          <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 text-primary" href="#">
+            <span class="material-symbols-outlined">assignment</span>
+            <span class="text-sm font-semibold">Exams</span>
+          </a>
+          <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-sm font-semibold">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-4">
+        <button class="w-full bg-primary text-slate-900 font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+          <span class="material-symbols-outlined text-sm">bolt</span>
+          Quick Generate
+        </button>
+        <div class="flex items-center gap-3 px-2 pt-4 border-t border-slate-800">
+          <img
+            alt="Student profile avatar"
+            class="w-10 h-10 rounded-full object-cover border border-primary/20"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOOf658UFk41Uh2Ff0eTz4VF1I1bFyK4ZL6OxZKsXxtNhvdfwL0vYr0N-4h1EFiOd3R8ppGCmDmQgPIH_nZyRdD5ngYszcsYg9ZJliXQUjxGO76hMDUxnvt503HX-XhcYmDDdKkTcTAkQIapFdEQFt1HytyDwk_UOUtDpvCzzyV4MoyatIe2YKadX82ezCYejBbzM2uMqopJpjFuBslDOClWuDs6R_Eg_lyWLadDlpL7VhKQOzSz9s5tbcgsWbCFeFmMauIETXoNge"
+          />
+          <div class="flex flex-col">
+            <span class="text-sm font-bold truncate">Alex Sterling</span>
+            <span class="text-[10px] text-slate-500 uppercase">ID: 4882-99</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <!-- MAIN EXAM AREA -->
+    <main class="flex-grow flex flex-col h-screen overflow-hidden bg-background-light dark:bg-background-dark relative">
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-20 border-b border-slate-200 dark:border-primary/20 flex items-center justify-between px-8 bg-background-light dark:bg-background-dark z-10">
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-500">
+          <span>Dashboard</span>
+          <span class="material-symbols-outlined text-[10px]">chevron_right</span>
+          <span class="text-slate-100">Active Exam</span>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-hide max-w-xl px-4">
+          <button class="w-8 h-8 rounded-lg border border-slate-800 flex items-center justify-center text-xs font-medium bg-slate-900 text-slate-400 hover:border-primary">1</button>
+          <div class="text-slate-600">...</div>
+          <button class="w-8 h-8 rounded-lg border border-slate-800 flex items-center justify-center text-xs font-medium bg-slate-900 text-slate-400 hover:border-primary">11</button>
+          <button class="w-10 h-10 rounded-lg bg-primary text-slate-900 flex items-center justify-center text-sm font-bold shadow-lg shadow-primary/20">12</button>
+          <button class="w-8 h-8 rounded-lg border border-slate-800 flex items-center justify-center text-xs font-medium bg-slate-900 text-slate-400 hover:border-primary">13</button>
+          <button class="w-8 h-8 rounded-lg border border-slate-800 flex items-center justify-center text-xs font-medium bg-slate-900 text-slate-400 hover:border-primary">14</button>
+          <div class="text-slate-600">...</div>
+          <button class="w-8 h-8 rounded-lg border border-slate-800 flex items-center justify-center text-xs font-medium bg-slate-900 text-slate-400 hover:border-primary">50</button>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex bg-slate-900 rounded-lg p-1 border border-slate-800">
+            <button class="px-3 py-1 text-[10px] font-bold rounded-md bg-slate-800 text-slate-500">ES</button>
+            <button class="px-3 py-1 text-[10px] font-bold rounded-md text-slate-400">EN</button>
+          </div>
+          <button class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+            <span class="material-symbols-outlined">dark_mode</span>
+          </button>
+        </div>
+      </header>
+      <!-- QUESTION THEATER CONTENT -->
+      <div class="flex-grow overflow-y-auto p-12 scrollbar-hide">
+        <div class="max-w-4xl mx-auto space-y-12">
+          <!-- Question Section -->
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest border border-primary/20">Question 12</span>
+            <h3 class="text-3xl font-bold leading-tight text-slate-800 dark:text-neon-cyan">Explain the primary mechanism behind Quantum Entanglement as it relates to Bell's Inequality.</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-lg max-w-3xl">
+              Select the statement that most accurately describes the relationship between local realism and the experimental violations of Bell's Theorem.
+            </p>
+          </div>
+          <!-- Answer Options (Neon-Card style) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Option A: Selected/Incorrect Simulated -->
+            <button class="neon-border-magenta group flex items-start gap-4 p-5 rounded-xl bg-slate-900/50 text-left transition-all">
+              <div class="w-10 h-10 flex-shrink-0 rounded-lg flex items-center justify-center font-bold border-2 border-neon-magenta text-neon-magenta">A</div>
+              <div class="flex-grow">
+                <p class="text-sm font-semibold mb-1">Entanglement requires sub-luminal communication between particles to synchronize states.</p>
+                <span class="text-xs text-neon-magenta font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">close</span>
+                  Incorrect Selection
+                </span>
+              </div>
+            </button>
+            <!-- Option B: Correct Simulated -->
+            <button class="neon-border-lime group flex items-start gap-4 p-5 rounded-xl bg-slate-900/50 text-left transition-all">
+              <div class="w-10 h-10 flex-shrink-0 rounded-lg flex items-center justify-center font-bold border-2 border-neon-lime text-neon-lime">B</div>
+              <div class="flex-grow">
+                <p class="text-sm font-semibold mb-1">Experimental violations prove that local hidden variable theories are inconsistent with quantum mechanics.</p>
+                <span class="text-xs text-neon-lime font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">check_circle</span>
+                  Correct Answer
+                </span>
+              </div>
+            </button>
+            <!-- Option C: Default -->
+            <button class="border-2 border-slate-200 dark:border-slate-800 hover:border-neon-cyan group flex items-start gap-4 p-5 rounded-xl bg-white dark:bg-slate-900 text-left transition-all">
+              <div
+                class="w-10 h-10 flex-shrink-0 rounded-lg flex items-center justify-center font-bold border-2 border-slate-200 dark:border-slate-800 group-hover:border-neon-cyan group-hover:text-neon-cyan"
+              >
+                C
+              </div>
+              <div class="flex-grow">
+                <p class="text-sm font-semibold mb-1">Bell's Inequality only applies to particles with zero spin and cannot be tested experimentally.</p>
+              </div>
+            </button>
+            <!-- Option D: Default -->
+            <button class="border-2 border-slate-200 dark:border-slate-800 hover:border-neon-cyan group flex items-start gap-4 p-5 rounded-xl bg-white dark:bg-slate-900 text-left transition-all">
+              <div
+                class="w-10 h-10 flex-shrink-0 rounded-lg flex items-center justify-center font-bold border-2 border-slate-200 dark:border-slate-800 group-hover:border-neon-cyan group-hover:text-neon-cyan"
+              >
+                D
+              </div>
+              <div class="flex-grow">
+                <p class="text-sm font-semibold mb-1">Entanglement is a purely mathematical construct that has no physical counterpart in non-local systems.</p>
+              </div>
+            </button>
+          </div>
+          <!-- Explanation Block (Ink-Overlay) -->
+          <div class="ink-overlay p-6 rounded-xl space-y-3">
+            <div class="flex items-center gap-2 text-primary">
+              <span class="material-symbols-outlined">info</span>
+              <h4 class="font-bold text-sm uppercase tracking-wider">Concept Explanation</h4>
+            </div>
+            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              The violation of
+              <strong class="text-slate-900 dark:text-slate-100">Bell's Inequality</strong>
+              implies that the universe cannot be both "local" (no faster-than-light signals) and "real" (properties exist before measurement) as per Einstein's EPR paradox. When we measure one
+              entangled particle, the state of the other is instantly known, regardless of distance, which contradicts classical local realism.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- FOOTER NAV -->
+      <footer class="p-6 border-t border-slate-200 dark:border-primary/20 flex justify-between items-center bg-background-light dark:bg-background-dark">
+        <button class="flex items-center gap-2 px-6 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-primary transition-all font-bold">
+          <span class="material-symbols-outlined">arrow_back</span>
+          Previous
+        </button>
+        <button class="flex items-center gap-2 px-8 py-2.5 rounded-xl bg-primary text-slate-900 hover:opacity-90 transition-all font-bold">
+          Next Question
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </footer>
+    </main>
+    <!-- RIGHT SIDEBAR (AI CHAT PANEL) -->
+    <aside class="w-80 flex-shrink-0 border-l border-slate-800 bg-background-dark flex flex-col">
+      <div class="p-4 border-b border-slate-200 dark:border-primary/20 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-neon-cyan">smart_toy</span>
+          <span class="text-sm font-bold uppercase tracking-widest">AI Assistant</span>
+        </div>
+        <button class="p-1 hover:bg-slate-100 dark:hover:bg-primary/10 rounded-lg">
+          <span class="material-symbols-outlined text-sm">dock_to_right</span>
+        </button>
+      </div>
+      <div class="flex-grow p-4 overflow-y-auto space-y-4 scrollbar-hide">
+        <!-- System Status -->
+        <div class="text-[10px] font-mono text-slate-400 uppercase tracking-tighter text-center py-2 border-b border-dashed border-slate-200 dark:border-slate-800">
+          Connection established :: secure_node_v12
+        </div>
+        <!-- AI Message -->
+        <div class="flex flex-col gap-2 max-w-[90%]">
+          <div class="bg-slate-900 border border-primary/10 p-3 rounded-xl rounded-tl-none">
+            <p class="text-xs leading-relaxed text-slate-800 dark:text-slate-200">
+              Hello Alex. I see you are on
+              <span class="text-neon-cyan font-bold">Question 12</span>
+              about Quantum Entanglement. This is a complex topic regarding non-local correlations. Do you need a hint regarding the EPR paradox or Bell's Theorem?
+            </p>
+          </div>
+          <span class="text-[10px] text-slate-400 ml-1">DominiA AI • Just now</span>
+        </div>
+        <!-- User Query simulated -->
+        <div class="flex flex-col items-end gap-2 ml-auto max-w-[90%]">
+          <div class="bg-slate-200 dark:bg-slate-800 p-3 rounded-xl rounded-tr-none">
+            <p class="text-xs text-slate-800 dark:text-slate-200">What was the main outcome of the Alain Aspect experiment?</p>
+          </div>
+          <span class="text-[10px] text-slate-400 mr-1">You • 2m ago</span>
+        </div>
+        <!-- AI Follow up -->
+        <div class="flex flex-col gap-2 max-w-[90%]">
+          <div class="bg-slate-900 border border-primary/10 p-3 rounded-xl rounded-tl-none">
+            <p class="text-xs leading-relaxed text-slate-800 dark:text-slate-200">
+              Alain Aspect's 1982 experiment confirmed the violation of Bell's inequalities, providing strong evidence against local realism and supporting the non-local nature of quantum
+              entanglement.
+            </p>
+          </div>
+          <span class="text-[10px] text-slate-400 ml-1">DominiA AI • 1m ago</span>
+        </div>
+      </div>
+      <div class="p-4 bg-slate-50 dark:bg-primary/5">
+        <div class="relative">
+          <input class="w-full bg-slate-900 border border-slate-800 focus:border-primary focus:ring-0 rounded-xl py-3 px-4 text-xs pr-12 text-slate-300" placeholder="Ask for a hint..." type="text" />
+          <button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined">send</span>
+          </button>
+        </div>
+        <p class="text-[9px] text-slate-400 mt-2 text-center">AI hints are recorded for performance monitoring.</p>
+      </div>
+    </aside>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+Extrae una lista de conceptos (tags) relevantes del siguiente texto. Devuelve una lista separada por comas.
+
+Reglas:
+- Máximo 20 tags.
+- Normaliza a minúsculas y sin espacios extra.
+- Prioriza términos técnicos y conceptos clave.
+
+Ejemplo de salida:
+"binomial, bernoulli, esperanza, varianza"
