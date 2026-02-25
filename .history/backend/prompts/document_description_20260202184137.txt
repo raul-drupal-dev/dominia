@@ -1,9 +1,0 @@
-Resumir el documento en un párrafo conciso en español.
-
-Instrucciones:
-- Identifica los conceptos clave y objetivos del documento.
-- Mantén el resumen en 3-5 oraciones.
-- No incluyas información irrelevante.
-
-Ejemplo de salida:
-"El documento explica los fundamentos de la distribución binomial, incluyendo definiciones, ejemplos y aplicaciones prácticas. Se abordan parámetros, fórmulas y ejercicios resueltos orientados a estudiantes de nivel intermedio."

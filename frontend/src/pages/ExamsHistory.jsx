@@ -56,8 +56,8 @@ export default function ExamsHistory() {
         </div>
       </div>
 
-      <div className="bg-surface-dark rounded-xl border-border-dark overflow-hidden">
-        <div className="hidden lg:grid grid-cols-12 gap-4 px-6 py-4 border-b border-border-dark text-[10px] font-bold uppercase tracking-widest text-slate-500">
+      <div className="bg-surface-dark rounded-xl border-border-cyan overflow-hidden">
+        <div className="hidden lg:grid grid-cols-12 gap-4 px-6 py-4 border-b border-border-cyan text-[10px] font-bold uppercase tracking-widest text-slate-500">
           <div className="col-span-3">Exam Details</div>
           <div className="col-span-1 text-center">Status</div>
           <div className="col-span-2">Stats</div>
@@ -65,7 +65,7 @@ export default function ExamsHistory() {
           <div className="col-span-3">Subjects &amp; Tags</div>
           <div className="col-span-2 text-right">Actions</div>
         </div>
-        <div className="divide-y divide-border-dark">
+        <div className="divide-y divide-border-cyan">
           {/* Sample rows - extract/replace with real data later */}
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center px-6 py-5 neon-row-hover border-l-2 border-l-transparent hover:border-l-primary">

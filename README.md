@@ -34,7 +34,7 @@ Basic steps:
 1. Clone the repository:
 
 ```bash
-git clone <your-repo> && cd DominiA
+git clone git@github.com:raul-drupal-dev/dominia.git && cd DominiA
 ```
 
 2. Copy the example environment file and edit variables if needed (optional):

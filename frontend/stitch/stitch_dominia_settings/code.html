@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DominiA - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#33f5ff",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0b0f1a",
+                        "card-dark": "#161b2a",
+                        "border-cyan": "rgba(51, 245, 255, 0.2)",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'neon': '0 0 8px rgba(51, 245, 255, 0.3)',
+                        'neon-strong': '0 0 15px rgba(51, 245, 255, 0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(51, 245, 255, 0.1);
+            border-radius: 10px;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(51, 245, 255, 0.1);
+            height: 4px;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #33f5ff;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(51, 245, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex">
+<!-- Master Sidebar (Global App Nav) -->
+<aside class="w-20 lg:w-64 border-r border-border-cyan flex flex-col h-screen sticky top-0 bg-background-light dark:bg-background-dark">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary flex items-center justify-center shadow-neon">
+<span class="material-symbols-outlined text-background-dark font-bold">bolt</span>
+</div>
+<div class="hidden lg:block">
+<h1 class="text-xl font-bold tracking-tight">DominiA</h1>
+<p class="text-xs text-primary/70">AI Nexus</p>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-2 mt-4">
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="hidden lg:block text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="hidden lg:block text-sm font-medium">Projects</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="hidden lg:block text-sm font-medium">Messages</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="hidden lg:block text-sm font-medium">Analytics</span>
+</a>
+<div class="pt-4 mt-4 border-t border-border-cyan/50">
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg bg-primary/10 text-primary shadow-neon" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="hidden lg:block text-sm font-medium">Settings</span>
+</a>
+</div>
+</nav>
+<div class="p-4 border-t border-border-cyan">
+<div class="flex items-center gap-3 px-2">
+<img class="size-10 rounded-full border border-primary/30 p-0.5" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_iYPrB7BYSf7O9eUiNGfTnZuiK56P9-2Pp0JSqw9TVIN7txJjDi6ToWg5E-x6YrulSJmEgNUi0NxOE2gz7gu4LpP9jeub9NoiVVjS_1k-X9xei5pT2ZE0gdTXLtez_HBwyYsWQ4PQBpo4NhJ-vgMXXxPqPt35KbWm2tGhifMrOeTz-xwMMu8tj1B524B0U7Jsd2K4z53ngcGMur8WnvWFJu4qXIP47WX9ORqfgcf64tys0II9h1jwz4S-l-yzezMnyLZAB6Ub1_dm"/>
+<div class="hidden lg:block overflow-hidden">
+<p class="text-sm font-semibold truncate">Alex Sterling</p>
+<p class="text-xs text-slate-500 truncate">Pro Account</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-border-cyan flex items-center justify-between px-8 bg-background-light/50 dark:bg-background-dark/50 backdrop-blur-md z-10">
+<h2 class="text-lg font-semibold">Account Settings</h2>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="bg-primary hover:bg-primary/80 text-background-dark px-4 py-1.5 rounded-lg text-sm font-bold shadow-neon transition-all">
+                    Save Changes
+                </button>
+</div>
+</header>
+<!-- Secondary Sidebar & Content Wrapper -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Settings Nav Rail -->
+<nav class="w-64 border-r border-border-cyan bg-slate-50 dark:bg-[#0d1321] p-4 space-y-1">
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-4 px-3">Configuration</p>
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5 transition-all text-left">
+<span class="material-symbols-outlined text-xl">tune</span>
+<span class="text-sm font-medium">General</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/5 text-primary border-l-2 border-primary transition-all text-left shadow-neon">
+<span class="material-symbols-outlined text-xl">memory</span>
+<span class="text-sm font-medium">AI Parameters</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5 transition-all text-left">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="text-sm font-medium">Profile</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/5 transition-all text-left">
+<span class="material-symbols-outlined text-xl">security</span>
+<span class="text-sm font-medium">Security</span>
+</button>
+<div class="mt-8 px-3">
+<div class="rounded-xl border border-border-cyan p-4 bg-primary/5">
+<p class="text-xs font-bold text-primary mb-1">Usage Status</p>
+<p class="text-[10px] text-slate-400 mb-2">84% of tokens used</p>
+<div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary shadow-neon w-[84%]"></div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Settings Content Panel -->
+<section class="flex-1 overflow-y-auto custom-scrollbar p-8 bg-background-light dark:bg-background-dark">
+<div class="max-w-3xl mx-auto space-y-12">
+<!-- AI Parameters Tab (Active Example) -->
+<div class="space-y-8">
+<div>
+<h3 class="text-2xl font-bold mb-1">AI Parameters</h3>
+<p class="text-slate-400 text-sm">Fine-tune how DominiA processes your requests and generates responses.</p>
+</div>
+<!-- Model Selection -->
+<div class="p-6 rounded-xl bg-card-dark border border-border-cyan space-y-4">
+<div class="flex items-center justify-between mb-2">
+<label class="text-sm font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+                                    Model Selection
+                                </label>
+<span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded uppercase font-bold tracking-tighter">Pro Feature</span>
+</div>
+<select class="w-full bg-slate-900 border border-border-cyan rounded-lg text-sm text-slate-300 focus:ring-1 focus:ring-primary focus:border-primary py-3 px-4 outline-none">
+<option>GPT-4o (Omni) - Fastest &amp; Smartest</option>
+<option>Claude 3.5 Sonnet - Creative &amp; Detailed</option>
+<option>Llama 3 70B - Open Source Standard</option>
+</select>
+</div>
+<!-- Sliders Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-6 rounded-xl bg-card-dark border border-border-cyan">
+<div class="flex justify-between mb-4">
+<label class="text-sm font-semibold text-slate-300">Temperature</label>
+<span class="text-primary font-bold text-sm">0.7</span>
+</div>
+<input class="w-full" max="1" min="0" step="0.1" type="range" value="0.7"/>
+<p class="text-[10px] text-slate-500 mt-3">Higher values make output more random.</p>
+</div>
+<div class="p-6 rounded-xl bg-card-dark border border-border-cyan">
+<div class="flex justify-between mb-4">
+<label class="text-sm font-semibold text-slate-300">Max Tokens</label>
+<span class="text-primary font-bold text-sm">2048</span>
+</div>
+<input class="w-full" max="4096" min="256" step="128" type="range" value="2048"/>
+<p class="text-[10px] text-slate-500 mt-3">Limit length of the generated response.</p>
+</div>
+</div>
+<!-- Toggles Section -->
+<div class="p-6 rounded-xl bg-card-dark border border-border-cyan space-y-6">
+<div class="flex items-center justify-between">
+<div class="space-y-0.5">
+<p class="text-sm font-semibold">Auto-correct responses</p>
+<p class="text-xs text-slate-500">Automatically fix grammar in generated code or text.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary peer-checked:after:bg-background-dark peer-checked:shadow-neon"></div>
+</label>
+</div>
+<div class="flex items-center justify-between border-t border-border-cyan/30 pt-6">
+<div class="space-y-0.5">
+<p class="text-sm font-semibold">Detailed explanations</p>
+<p class="text-xs text-slate-500">Include reasoning steps for complex problems.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary peer-checked:after:bg-background-dark peer-checked:shadow-neon"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- General Settings Section (Mock Content) -->
+<div class="space-y-8 pt-8 border-t border-border-cyan/30">
+<div>
+<h3 class="text-2xl font-bold mb-1">Appearance &amp; Localization</h3>
+<p class="text-slate-400 text-sm">Personalize the interface and language preferences.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Theme Selection -->
+<div class="space-y-4">
+<label class="text-sm font-semibold">Interface Theme</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="relative flex flex-col items-center gap-2 p-4 rounded-xl bg-card-dark border border-border-cyan cursor-pointer hover:bg-primary/5 transition-all">
+<input class="sr-only peer" name="theme" type="radio"/>
+<span class="material-symbols-outlined text-3xl text-slate-500 peer-checked:text-primary transition-colors">light_mode</span>
+<span class="text-xs font-medium peer-checked:text-primary">Light</span>
+<div class="absolute inset-0 border-2 border-transparent peer-checked:border-primary rounded-xl transition-all"></div>
+</label>
+<label class="relative flex flex-col items-center gap-2 p-4 rounded-xl bg-card-dark border border-primary/50 cursor-pointer bg-primary/5 transition-all">
+<input checked="" class="sr-only peer" name="theme" type="radio"/>
+<span class="material-symbols-outlined text-3xl text-primary">dark_mode</span>
+<span class="text-xs font-medium text-primary">Dark</span>
+<div class="absolute inset-0 border-2 border-primary rounded-xl shadow-neon transition-all"></div>
+</label>
+</div>
+</div>
+<!-- Language -->
+<div class="space-y-4">
+<label class="text-sm font-semibold">Language Preference</label>
+<div class="space-y-2">
+<div class="relative">
+<select class="w-full bg-slate-900 border border-border-cyan rounded-lg text-sm py-3 px-4 outline-none appearance-none focus:ring-1 focus:ring-primary">
+<option>English (US)</option>
+<option>Spanish (ES)</option>
+<option>Japanese (JP)</option>
+<option>German (DE)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">expand_more</span>
+</div>
+<p class="text-[10px] text-slate-500">Updates the UI text and system notifications.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Profile Section -->
+<div class="space-y-8 pt-8 border-t border-border-cyan/30 pb-20">
+<div>
+<h3 class="text-2xl font-bold mb-1">Profile Details</h3>
+<p class="text-slate-400 text-sm">Manage your personal information and public identity.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Avatar Upload -->
+<div class="flex-shrink-0 flex flex-col items-center">
+<div class="size-32 rounded-full border-2 border-dashed border-border-cyan p-1 relative group cursor-pointer">
+<div class="size-full rounded-full overflow-hidden bg-slate-800 flex items-center justify-center transition-all group-hover:bg-slate-700">
+<img class="size-full object-cover" data-alt="Main user profile image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG0_bONn4VRN8dYZ52vfuooefQMqR-rpztDHFNVPBywbzEmEYRBymM9UClRW9qUBue738d9kXYm5SHz1-CVUxWBtmBFCrlRv1WqNMzOley2W5rJlTYm5eABd8NzEg1jmgKw2JrF1ZBVsfCtz2PIo52ItGhVJcR_RjOgiXPKxZqa2dQor1nOUUNApash0164p7Pfu5fropelyHVXJ4RyMBy8nwXdFbDLMBoeA06pck6ajw56eW_fe5NBSD_wvs0NAzlijkgL8OpT9hQ"/>
+<div class="absolute inset-0 bg-background-dark/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-3xl">upload</span>
+</div>
+</div>
+</div>
+<p class="text-[10px] text-slate-500 mt-4 text-center max-w-[150px]">Drag &amp; drop an image or click to browse. Max 5MB.</p>
+</div>
+<!-- Form Fields -->
+<div class="flex-1 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-xs font-semibold text-slate-400">Display Name</label>
+<input class="w-full bg-slate-900 border border-border-cyan rounded-lg text-sm py-2.5 px-4 outline-none focus:border-primary transition-colors" type="text" value="Alex Sterling"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-semibold text-slate-400">Email Address</label>
+<input class="w-full bg-slate-900 border border-border-cyan rounded-lg text-sm py-2.5 px-4 outline-none focus:border-primary transition-colors" type="email" value="alex.s@dominia.ai"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-semibold text-slate-400">Professional Bio</label>
+<textarea class="w-full bg-slate-900 border border-border-cyan rounded-lg text-sm py-2.5 px-4 outline-none focus:border-primary transition-colors" rows="3">Senior Neural Architect at Nexus Labs. Specialized in LLM orchestration and vector-based automation systems.</textarea>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

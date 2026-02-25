@@ -1,5 +1,0 @@
-Combina la descripción existente de la unidad con un nuevo resumen de un PDF sin duplicar información.
-
-Instrucciones:
-- Mantén un tono neutro y orientado a estudio.
-- Preserva oraciones no redundantes.

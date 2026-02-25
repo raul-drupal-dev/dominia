@@ -27,6 +27,7 @@ docker-compose.override.yml
 .vscode/
 .idea/
 *.swp
+.history/
 
 # macOS
 .DS_Store

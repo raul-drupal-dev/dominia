@@ -10,9 +10,12 @@ import UnitEditor from "./pages/UnitEditor";
 import ExamsHistory from "./pages/ExamsHistory";
 import ExamPage from "./pages/ExamPage";
 import ExamResults from "./pages/ExamResults";
+import Settings from "./pages/Settings";
+import { resolveSettingsSections } from "./pages/page-settings/settingsSections";
 
 export default function App() {
   const [theme, setTheme] = useState("dark");
+  const settingsSections = resolveSettingsSections();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -40,6 +43,13 @@ export default function App() {
               <Route path="/exams" element={<ExamsHistory />} />
               <Route path="/exams/:examId" element={<ExamPage />} />
               <Route path="/exams/:examId/results" element={<ExamResults />} />
+              <Route path="/settings" element={<Settings sections={settingsSections} />}>
+                <Route index element={<Navigate to="general" replace />} />
+                {settingsSections.map((section) => {
+                  const SectionComponent = section.Component;
+                  return <Route key={section.id} path={section.path} element={<SectionComponent theme={theme} setTheme={setTheme} />} />;
+                })}
+              </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>
